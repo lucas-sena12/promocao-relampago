@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { api, brl } from './api';
+import { api, brl, callAction } from './api';
 
 /** Ordem exigida pelo Lucas: Área do Assinante NO TOPO, planos embaixo. */
 export default function App() {
@@ -11,6 +11,62 @@ export default function App() {
   // via loginSubscriber, que só devolve ofertas quando o status é ativo.
   const [myDeals, setMyDeals] = useState<any[]>([]);
   const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '', whatsapp: '', planSlug: 'mensal' });
+
+  // Área do Administrador — o código fica só em memória (useState), nunca em localStorage.
+  const [adminCode, setAdminCode] = useState('');
+  const [newAdminCode, setNewAdminCode] = useState('');
+  const [adminData, setAdminData] = useState<any>(null);
+  const [adminMsg, setAdminMsg] = useState('');
+  const [adminBusy, setAdminBusy] = useState(false);
+
+  async function refreshAdmin(code: string) {
+    const data = await callAction('listAdmin', { adminCode: code });
+    setAdminData(data);
+    return data;
+  }
+
+  async function onSetupAdmin(e: React.FormEvent) {
+    e.preventDefault();
+    if (newAdminCode.length < 4) return setAdminMsg('Escolha um código com ao menos 4 caracteres.');
+    setAdminBusy(true);
+    try {
+      await callAction('setupAdmin', { adminCode: newAdminCode });
+      setAdminCode(newAdminCode);
+      setNewAdminCode('');
+      await refreshAdmin(newAdminCode);
+      setState((s: any) => (s ? { ...s, hasAdminCode: true } : s));
+      setAdminMsg('Código de administrador criado. Você já está dentro do painel.');
+    } catch (err: any) { setAdminMsg(err.message); }
+    finally { setAdminBusy(false); }
+  }
+
+  async function onAdminLogin(e: React.FormEvent) {
+    e.preventDefault();
+    if (!adminCode) return setAdminMsg('Digite o código de administrador.');
+    setAdminBusy(true);
+    try {
+      await refreshAdmin(adminCode);
+      setAdminMsg('');
+    } catch (err: any) { setAdminMsg(err.message); setAdminData(null); }
+    finally { setAdminBusy(false); }
+  }
+
+  async function onToggleSubscriber(sub: any) {
+    const nextStatus = sub.status === 'ativo' ? 'inativo' : 'ativo';
+    setAdminBusy(true);
+    try {
+      await callAction('setSubscriberStatus', { adminCode, id: sub.id, status: nextStatus });
+      await refreshAdmin(adminCode);
+      setAdminMsg(`${sub.name} agora está ${nextStatus}.`);
+    } catch (err: any) { setAdminMsg(err.message); }
+    finally { setAdminBusy(false); }
+  }
+
+  function onAdminLogout() {
+    setAdminData(null);
+    setAdminCode('');
+    setAdminMsg('');
+  }
 
   useEffect(() => { api.getState().then(setState).catch(e => setMsg(e.message)); }, []);
 
@@ -135,6 +191,78 @@ export default function App() {
         {me && me.status !== 'ativo' && (
           <p className="waiting"><strong>Aguardando liberação.</strong> Suas promoções aparecem aqui depois que o administrador confirmar o pagamento e ativar seu acesso.</p>
         )}
+        <section id="admin" className="card admin">
+          <h2>Área do Administrador</h2>
+          <p className="hint">Só para o administrador do site. Use o código para ver os assinantes e ativar quem pagou.</p>
+
+          {!state?.hasAdminCode ? (
+            <form onSubmit={onSetupAdmin}>
+              <div>
+                <label htmlFor="novo-codigo-admin">Criar código de administrador</label>
+                <input id="novo-codigo-admin" placeholder="Crie um código com ao menos 4 caracteres" type="password" value={newAdminCode} onChange={e => setNewAdminCode(e.target.value)} required minLength={4} />
+              </div>
+              <button className="btn" type="submit" disabled={adminBusy}>{adminBusy ? 'Criando…' : 'Criar código de administrador'}</button>
+              <p className="note">Ainda não há código de administrador neste site. Crie um agora e guarde-o com você — é ele que abre este painel.</p>
+            </form>
+          ) : !adminData ? (
+            <form onSubmit={onAdminLogin}>
+              <div>
+                <label htmlFor="codigo-admin">Código de administrador</label>
+                <input id="codigo-admin" placeholder="Digite o código de administrador" type="password" value={adminCode} onChange={e => setAdminCode(e.target.value)} required />
+              </div>
+              <button className="btn" type="submit" disabled={adminBusy}>{adminBusy ? 'Entrando…' : 'Entrar no painel'}</button>
+            </form>
+          ) : (
+            <div>
+              <div className="admin-head">
+                <p className="logged">Painel do administrador</p>
+                <button type="button" className="btn-small" onClick={onAdminLogout}>Sair do painel</button>
+              </div>
+
+              <h3 className="admin-title">Assinantes ({(adminData.subscribers ?? []).length})</h3>
+              {(adminData.subscribers ?? []).length === 0 ? (
+                <p className="note">Nenhum assinante cadastrado ainda.</p>
+              ) : (adminData.subscribers ?? []).map((s: any) => (
+                <article key={s.id} className="admin-item">
+                  <div>
+                    <strong>{s.name}</strong>
+                    <div className="admin-meta">{s.email}</div>
+                    <div className="admin-meta">Plano: {s.planSlug}{s.whatsapp ? ` — WhatsApp: ${s.whatsapp}` : ''}</div>
+                    <span className={s.status === 'ativo' ? 'status-pill active' : 'status-pill'}>{s.status}</span>
+                  </div>
+                  <button type="button" className="btn-small" onClick={() => onToggleSubscriber(s)} disabled={adminBusy}>
+                    {s.status === 'ativo' ? 'Desativar' : 'Ativar'}
+                  </button>
+                </article>
+              ))}
+
+              <h3 className="admin-title">Ofertas ({(adminData.deals ?? []).length})</h3>
+              {(adminData.deals ?? []).length === 0 ? (
+                <p className="note">Nenhuma oferta cadastrada ainda.</p>
+              ) : (adminData.deals ?? []).map((d: any) => (
+                <article key={d.id} className="admin-item">
+                  <div>
+                    <strong>{d.title}</strong>
+                    <div className="admin-meta">{d.store} — {brl(d.priceCents)}{d.oldPriceCents ? ` (de ${brl(d.oldPriceCents)})` : ''}</div>
+                    <span className={d.active ? 'status-pill active' : 'status-pill'}>{d.active ? 'ativa' : 'inativa'}</span>
+                  </div>
+                </article>
+              ))}
+
+              <h3 className="admin-title">Planos</h3>
+              {(adminData.plans ?? []).map((p: any) => (
+                <article key={p.slug} className="admin-item">
+                  <div>
+                    <strong>{p.name}</strong>
+                    <div className="admin-meta">{brl(p.priceCents)}{p.available === false ? ' — indisponível' : ''}</div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+          {adminMsg && <p className="msg">{adminMsg}</p>}
+        </section>
+
         <p className="footer">Pagamento confirmado e ativação feitos manualmente pelo administrador.</p>
       </main>
     </div>

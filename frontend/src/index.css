@@ -247,6 +247,64 @@ input:focus, select:focus { border-color: #FFC800; }
   margin-top: 8px;
 }
 
+/* ---------- Administrador ---------- */
+.admin {
+  border: 2px solid #111;
+}
+.admin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.admin-head .logged { margin: 0; }
+.admin-title {
+  font-size: 17px;
+  margin: 20px 0 10px;
+}
+.admin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #eee;
+}
+.admin-item > div { min-width: 0; }
+.admin-meta {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.status-pill {
+  display: inline-block;
+  margin-top: 6px;
+  background: #eee;
+  color: #555;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.status-pill.active {
+  background: #FFC800;
+  color: #111;
+}
+.btn-small {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  border: none;
+  border-radius: 10px;
+  background: #FFC800;
+  color: #111;
+  cursor: pointer;
+}
+.btn-small:disabled, .btn:disabled { opacity: 0.6; cursor: wait; }
+
 @media (min-width: 640px) {
   .hero h1 { font-size: 40px; }
   .page { padding: 24px 20px 48px; }
