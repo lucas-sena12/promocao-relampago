@@ -1,0 +1,31 @@
+# Render — 1 Web Service (back-end) + 1 Postgres + 1 Static Site (front-end)
+services:
+  - type: web
+    name: promocao-relampago-api
+    env: bun
+    buildCommand: cd backend && bun install
+    startCommand: cd backend && bun src/migrate.ts && bun src/seed.ts && bun src/server.ts
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase: { name: promocao-relampago-db, property: connectionString }
+      - key: DATABASE_SSL
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://SEU-DOMINIO.com.br
+      - key: PORT
+        value: "3000"
+  - type: web
+    name: promocao-relampago-web
+    env: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://promocao-relampago-api.onrender.com
+databases:
+  - name: promocao-relampago-db
+    plan: free
