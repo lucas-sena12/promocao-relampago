@@ -23,9 +23,10 @@ function planPeriod(p: any): string {
 }
 
 /**
- * Visual copiado do site original: fundo creme, Archivo, GRUPO DE OFERTAS
- * em laranja, RELÂMPAGO com destaque amarelo e cartão da Área do Assinante
- * com borda amarela, logo no topo, planos embaixo.
+ * Visual do site original, em tema ESCURO a pedido do Lucas: fundo preto,
+ * Archivo, GRUPO DE OFERTAS em laranja, RELÂMPAGO com destaque amarelo
+ * (amarelo sem mexer) e cartão da Área do Assinante com borda amarela,
+ * logo no topo, planos embaixo.
  * Fluxo igual ao original: depois de criar a conta ou entrar, a tela
  * inteira troca para o painel do assinante (SubscriberDashboard) — não é
  * uma seção solta embaixo dos planos. O painel do administrador continua

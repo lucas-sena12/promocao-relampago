@@ -1,15 +1,16 @@
-/* Visual copiado do site original (Promoção Relâmpago dentro do Muse):
-   fundo creme, Archivo, GRUPO DE OFERTAS em laranja, RELÂMPAGO com
-   destaque amarelo, cartão da Área do Assinante com borda amarela.
-   Tokens iguais aos de client/src/theme.css do original (modo claro). */
+/* Visual do site original (Promoção Relâmpago dentro do Muse), em tema
+   ESCURO a pedido do Lucas: fundo preto, cartões em cinza escuro, texto
+   branco/cinza claro, e o AMARELO mantido exatamente como estava
+   (#ffd400), para títulos em destaque, botões, selos, bordas e links.
+   GRUPO DE OFERTAS continua em laranja (#e8480c). Fonte Archivo. */
 :root {
-  color-scheme: light;
-  --bg: #f4f1e6;
-  --surface: #fffdf4;
-  --surface-2: #efe9d6;
-  --text: #1c1a14;
-  --dim: #6f6a5c;
-  --border: #ddd5bf;
+  color-scheme: dark;
+  --bg: #141310;
+  --surface: #1e1e1e;
+  --surface-2: #2a2a26;
+  --text: #f5f2e8;
+  --dim: #b8b3a4;
+  --border: #3d3d38;
   --accent: #ffd400;
   --on-accent: #141310;
   --hot: #e8480c;
