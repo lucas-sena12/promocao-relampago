@@ -12,6 +12,21 @@ export default function App() {
   const [myDeals, setMyDeals] = useState<any[]>([]);
   const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '', whatsapp: '', planSlug: 'mensal' });
 
+  // Área do Administrador — escondida: só aparece com ?admin=1 ou #admin na URL.
+  // Nenhum botão, link ou texto na página normal aponta para ela.
+  const [showAdmin, setShowAdmin] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const params = new URLSearchParams(window.location.search);
+    return params.get('admin') === '1' || window.location.hash === '#admin';
+  });
+  useEffect(() => {
+    const check = () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1' || window.location.hash === '#admin') setShowAdmin(true);
+    };
+    window.addEventListener('hashchange', check);
+    return () => window.removeEventListener('hashchange', check);
+  }, []);
   // Área do Administrador — o código fica só em memória (useState), nunca em localStorage.
   const [adminCode, setAdminCode] = useState('');
   const [newAdminCode, setNewAdminCode] = useState('');
@@ -191,6 +206,7 @@ export default function App() {
         {me && me.status !== 'ativo' && (
           <p className="waiting"><strong>Aguardando liberação.</strong> Suas promoções aparecem aqui depois que o administrador confirmar o pagamento e ativar seu acesso.</p>
         )}
+        {showAdmin && (
         <section id="admin" className="card admin">
           <h2>Área do Administrador</h2>
           <p className="hint">Só para o administrador do site. Use o código para ver os assinantes e ativar quem pagou.</p>
@@ -262,6 +278,7 @@ export default function App() {
           )}
           {adminMsg && <p className="msg">{adminMsg}</p>}
         </section>
+        )}
 
         <p className="footer">Pagamento confirmado e ativação feitos manualmente pelo administrador.</p>
       </main>
