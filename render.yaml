@@ -2,9 +2,9 @@
 services:
   - type: web
     name: promocao-relampago-api
-    env: bun
-    buildCommand: cd backend && bun install
-    startCommand: cd backend && bun src/migrate.ts && bun src/seed.ts && bun src/server.ts
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
     envVars:
       - key: NODE_ENV
         value: production
@@ -15,7 +15,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ORIGINS
-        value: https://SEU-DOMINIO.com.br
+        value: https://promocao-relampago-web.onrender.com
       - key: PORT
         value: "3000"
   - type: web
