@@ -26,8 +26,11 @@ function planPeriod(p: any): string {
  * Visual copiado do site original: fundo creme, Archivo, GRUPO DE OFERTAS
  * em laranja, RELÂMPAGO com destaque amarelo e cartão da Área do Assinante
  * com borda amarela, logo no topo, planos embaixo.
- * O painel do administrador continua escondido (?admin=1 ou #admin) —
- * nenhum botão na página normal aponta para ele.
+ * Fluxo igual ao original: depois de criar a conta ou entrar, a tela
+ * inteira troca para o painel do assinante (SubscriberDashboard) — não é
+ * uma seção solta embaixo dos planos. O painel do administrador continua
+ * escondido (?admin=1 ou #admin) — nenhum botão na página normal aponta
+ * para ele.
  */
 export default function App() {
   const [state, setState] = useState<any>(null);
@@ -37,6 +40,12 @@ export default function App() {
   // Ofertas do assinante logado — NUNCA na página pública. Só chegam aqui
   // via loginSubscriber, que só devolve ofertas quando o status é ativo.
   const [myDeals, setMyDeals] = useState<any[]>([]);
+  // Tela atual: 'loja' (página pública) ou 'assinante' (painel em tela cheia).
+  const [view, setView] = useState<'loja' | 'assinante'>('loja');
+  // Aba interna do painel do assinante: promoções ou minha conta.
+  const [subscriberTab, setSubscriberTab] = useState<'promocoes' | 'conta'>('promocoes');
+  const [storeFilter, setStoreFilter] = useState('Todas');
+  const [refreshBusy, setRefreshBusy] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '', whatsapp: '', planSlug: 'mensal' });
 
   // Área do Administrador — escondida: só aparece com ?admin=1 ou #admin na URL.
@@ -112,6 +121,7 @@ export default function App() {
   useEffect(() => { api.getState().then(setState).catch(e => setMsg(e.message)); }, []);
 
   function scrollToGate(mode: 'entrar' | 'criar') {
+    setView('loja');
     setTab(mode);
     requestAnimationFrame(() => {
       document.getElementById('assinante')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -127,10 +137,11 @@ export default function App() {
       const data = await api.register({ name: form.name, email: form.email, password: form.password, whatsapp: form.whatsapp, planSlug: form.planSlug });
       setMe({ name: data.name ?? form.name, email: data.email ?? form.email, planSlug: data.planSlug ?? form.planSlug, status: data.status ?? 'inativo', paymentUrl: data.paymentUrl });
       setMyDeals([]);
-      setMsg('Conta criada! Ela já está salva, aguardando liberação. Pague seu plano aqui embaixo para o administrador ativar seu acesso.');
-      requestAnimationFrame(() => {
-        document.getElementById('aguardando')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+      setSubscriberTab('promocoes');
+      setStoreFilter('Todas');
+      setView('assinante');
+      setMsg('Conta criada! Ela já está salva, aguardando liberação. Pague seu plano aqui na sua área para o administrador ativar seu acesso.');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err: any) { setMsg(err.message); }
   }
   async function onLogin(e: React.FormEvent) {
@@ -139,15 +150,262 @@ export default function App() {
       const data = await api.login({ email: form.email, password: form.password });
       setMe(data.subscriber);
       setMyDeals(data.deals ?? []);
+      setSubscriberTab('promocoes');
+      setStoreFilter('Todas');
+      setView('assinante');
       setMsg(data.subscriber.status === 'ativo' ? 'Bem-vindo! Você já tem acesso às promoções.' : 'Aguardando liberação — aguarde a confirmação do pagamento e a ativação pelo administrador.');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err: any) { setMsg(err.message); }
+  }
+
+  async function onRefreshAccess() {
+    if (!form.email || !form.password) return setMsg('Para atualizar seu acesso, entre de novo com e-mail e senha.');
+    setRefreshBusy(true);
+    try {
+      const data = await api.login({ email: form.email, password: form.password });
+      setMe(data.subscriber);
+      setMyDeals(data.deals ?? []);
+      setMsg(data.subscriber.status === 'ativo' ? 'Acesso atualizado — suas promoções já estão liberadas!' : 'Ainda aguardando liberação — o administrador ainda não ativou sua conta.');
+    } catch (err: any) { setMsg(err.message); }
+    finally { setRefreshBusy(false); }
+  }
+
+  function onLogout() {
+    setMe(null);
+    setMyDeals([]);
+    setView('loja');
+    setTab('entrar');
+    setMsg('Você saiu da sua área. Para ver as promoções, entre de novo.');
   }
 
   const plans: any[] = state?.plans ?? [];
   const selectedPlan = plans.find((p: any) => p.slug === form.planSlug);
   const myPlan = me ? plans.find((p: any) => p.slug === me.planSlug) : null;
   const myPaymentUrl = me?.paymentUrl ?? myPlan?.paymentUrl;
+  const isActive = me?.status === 'ativo';
+  const firstName = me?.name ? String(me.name).trim().split(/\s+/)[0] : '';
+  const stores: string[] = Array.from(new Set(myDeals.map((d: any) => d.store).filter(Boolean)));
+  const featuredDeals = myDeals.filter((d: any) => d.featured);
+  const visibleDeals = storeFilter === 'Todas' ? myDeals : myDeals.filter((d: any) => d.store === storeFilter);
 
+  function renderDeal(d: any) {
+    return (
+      <article key={d.id} className="deal">
+        <div className="deal-head">
+          <span className="store-pill">{d.store}</span>
+          {d.discountPercent ? <span className="off-pill">-{d.discountPercent}%</span> : null}
+        </div>
+        {d.imageUrl ? <img src={d.imageUrl} alt={`Foto do produto: ${d.title}`} loading="lazy" /> : null}
+        <h3>{d.title}</h3>
+        {d.notes ? <p className="deal-notes">{d.notes}</p> : null}
+        <div className="deal-price">
+          {d.oldPriceCents && d.oldPriceCents > d.priceCents ? <span className="old">{brl(d.oldPriceCents)}</span> : null}
+          <strong>{brl(d.priceCents)}</strong>
+        </div>
+        {d.coupon ? <p className="coupon">Cupom: {d.coupon}</p> : null}
+        <a className="btn btn-full" href={d.url} target="_blank" rel="noreferrer"><Bolt /> Ver oferta</a>
+      </article>
+    );
+  }
+
+  function renderAdmin() {
+    if (!showAdmin) return null;
+    return (
+      <section id="admin" className="card admin">
+        <h2>Área do Administrador</h2>
+        <p className="hint">Só para o administrador do site. Use o código para ver os assinantes e ativar quem pagou.</p>
+
+        {!state?.hasAdminCode ? (
+          <form onSubmit={onSetupAdmin}>
+            <div>
+              <label htmlFor="novo-codigo-admin">Criar código de administrador</label>
+              <input id="novo-codigo-admin" placeholder="Crie um código com ao menos 4 caracteres" type="password" value={newAdminCode} onChange={e => setNewAdminCode(e.target.value)} required minLength={4} />
+            </div>
+            <button className="btn btn-full" type="submit" disabled={adminBusy}>{adminBusy ? 'Criando…' : 'Criar código de administrador'}</button>
+            <p className="note">Ainda não há código de administrador neste site. Crie um agora e guarde-o com você — é ele que abre este painel.</p>
+          </form>
+        ) : !adminData ? (
+          <form onSubmit={onAdminLogin}>
+            <div>
+              <label htmlFor="codigo-admin">Código de administrador</label>
+              <input id="codigo-admin" placeholder="Digite o código de administrador" type="password" value={adminCode} onChange={e => setAdminCode(e.target.value)} required />
+            </div>
+            <button className="btn btn-full" type="submit" disabled={adminBusy}>{adminBusy ? 'Entrando…' : 'Entrar no painel'}</button>
+          </form>
+        ) : (
+          <div>
+            <div className="admin-head">
+              <p className="logged">Painel do administrador</p>
+              <button type="button" className="btn-small" onClick={onAdminLogout}>Sair do painel</button>
+            </div>
+
+            <h3 className="admin-title">Assinantes ({(adminData.subscribers ?? []).length})</h3>
+            {(adminData.subscribers ?? []).length === 0 ? (
+              <p className="note">Nenhum assinante cadastrado ainda.</p>
+            ) : (adminData.subscribers ?? []).map((s: any) => (
+              <article key={s.id} className="admin-item">
+                <div>
+                  <strong>{s.name}</strong>
+                  <div className="admin-meta">{s.email}</div>
+                  <div className="admin-meta">Plano: {s.planSlug}{s.whatsapp ? ` — WhatsApp: ${s.whatsapp}` : ''}</div>
+                  <span className={s.status === 'ativo' ? 'status-pill active' : 'status-pill'}>{s.status}</span>
+                </div>
+                <button type="button" className="btn-small" onClick={() => onToggleSubscriber(s)} disabled={adminBusy}>
+                  {s.status === 'ativo' ? 'Desativar' : 'Ativar'}
+                </button>
+              </article>
+            ))}
+
+            <h3 className="admin-title">Ofertas ({(adminData.deals ?? []).length})</h3>
+            {(adminData.deals ?? []).length === 0 ? (
+              <p className="note">Nenhuma oferta cadastrada ainda.</p>
+            ) : (adminData.deals ?? []).map((d: any) => (
+              <article key={d.id} className="admin-item">
+                <div>
+                  <strong>{d.title}</strong>
+                  <div className="admin-meta">{d.store} — {brl(d.priceCents)}{d.oldPriceCents ? ` (de ${brl(d.oldPriceCents)})` : ''}</div>
+                  <span className={d.active ? 'status-pill active' : 'status-pill'}>{d.active ? 'ativa' : 'inativa'}</span>
+                </div>
+              </article>
+            ))}
+
+            <h3 className="admin-title">Planos</h3>
+            {(adminData.plans ?? []).map((p: any) => (
+              <article key={p.slug} className="admin-item">
+                <div>
+                  <strong>{p.name}</strong>
+                  <div className="admin-meta">{brl(p.priceCents)}{p.available === false ? ' — indisponível' : ''}</div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+        {adminMsg && <p className="msg" role="status">{adminMsg}</p>}
+      </section>
+    );
+  }
+
+  // ---------- Painel do assinante em tela cheia (igual ao original) ----------
+  if (view === 'assinante' && me) {
+    return (
+      <div className="page">
+        <div className="dash-topbar">
+          <p className="dash-brand"><Bolt /> Promoção Relâmpago</p>
+          <div className="dash-top-actions">
+            <button type="button" className="btn btn-outline btn-small-top" onClick={() => setView('loja')}>Voltar para a loja</button>
+            <button type="button" className="btn btn-small-top" onClick={onLogout}>Sair da conta</button>
+          </div>
+        </div>
+
+        <main>
+          <section className="card dash-head" aria-label="Área do Assinante">
+            <div className="dash-greeting">
+              <h2>Olá, {firstName || me.name}!</h2>
+              <p className="dash-email">{me.email}</p>
+              <div className="dash-pills">
+                <span className={isActive ? 'status-pill active' : 'status-pill waiting-pill'}>
+                  {isActive ? 'Acesso liberado' : 'Aguardando liberação'}
+                </span>
+                {myPlan && <span className="status-pill plan-pill">{myPlan.name}{myPlan.durationMonths === null ? ' · Vitalício · sem vencimento' : ''}</span>}
+                {!isActive && <span className="status-pill waiting-pill">Aguardando confirmação do pagamento</span>}
+              </div>
+            </div>
+            <button type="button" className="btn btn-outline" onClick={onRefreshAccess} disabled={refreshBusy}>
+              {refreshBusy ? 'Atualizando…' : 'Atualizar acesso'}
+            </button>
+          </section>
+
+          {msg && <p className="msg" role="status">{msg}</p>}
+
+          <div className="tabs dash-tabs" role="group" aria-label="Abas da sua área">
+            <button type="button" className={subscriberTab === 'promocoes' ? 'active' : ''} aria-pressed={subscriberTab === 'promocoes'} onClick={() => setSubscriberTab('promocoes')}>Minhas promoções</button>
+            <button type="button" className={subscriberTab === 'conta' ? 'active' : ''} aria-pressed={subscriberTab === 'conta'} onClick={() => setSubscriberTab('conta')}>Minha conta</button>
+          </div>
+
+          {subscriberTab === 'promocoes' ? (
+            isActive ? (
+              <section className="deals dash-deals" aria-label="Promoções para assinantes">
+                <h2 className="section-title"><Bolt /> Suas promoções</h2>
+                <p className="deals-sub">{myDeals.length} {myDeals.length === 1 ? 'oferta liberada para você' : 'ofertas liberadas para você'}</p>
+                {stores.length > 2 && (
+                  <div className="store-chips" role="group" aria-label="Filtrar por loja">
+                    {['Todas', ...stores].map((s) => (
+                      <button key={s} type="button" className={storeFilter === s ? 'chip active' : 'chip'} aria-pressed={storeFilter === s} onClick={() => setStoreFilter(s)}>{s}</button>
+                    ))}
+                  </div>
+                )}
+                {myDeals.length === 0 ? (
+                  <p className="msg">Nenhuma oferta no ar ainda. Seu acesso está liberado — volte em instantes.</p>
+                ) : (
+                  <>
+                    {featuredDeals.length > 0 && storeFilter === 'Todas' && (
+                      <>
+                        <h3 className="deals-subtitle">Destaques de hoje</h3>
+                        <div className="deal-grid">{featuredDeals.map(renderDeal)}</div>
+                        <h3 className="deals-subtitle">Todas as ofertas</h3>
+                      </>
+                    )}
+                    <div className="deal-grid">
+                      {(storeFilter === 'Todas' ? myDeals.filter((d: any) => !d.featured || featuredDeals.length === 0) : visibleDeals).map(renderDeal)}
+                    </div>
+                  </>
+                )}
+              </section>
+            ) : (
+              <section id="aguardando" className="waiting" aria-label="Aguardando liberação">
+                <Bolt className="bolt-big" />
+                <h2>Aguardando liberação</h2>
+                <p className="waiting-hot">Aguardando confirmação do pagamento</p>
+                <p>
+                  Sua conta foi criada e está salva, mas seu acesso ainda está bloqueado. Ele só libera depois que você pagar seu plano e o administrador confirmar o pagamento e ativar você no painel.
+                </p>
+                {myPlan && (
+                  <div className="my-plan">
+                    <p className="label">Seu plano</p>
+                    <p className="name">{myPlan.name} · {brl(myPlan.priceCents)}</p>
+                    <p className="note">{PLAN_BLURB[myPlan.slug] ?? myPlan.description}</p>
+                    {myPaymentUrl && (
+                      <a className="btn btn-full" href={myPaymentUrl} target="_blank" rel="noreferrer">
+                        <Bolt /> Pagar {myPlan.name} no Mercado Pago
+                      </a>
+                    )}
+                    <p className="note">Pagamento pelo Mercado Pago com Pix e cartão: Mensal R$ 13,90 · Trimestral R$ 27,90 · Vitalício R$ 127,85. Use o mesmo e-mail da sua conta se o checkout pedir.</p>
+                  </div>
+                )}
+                <div className="status-box">
+                  <p className="label">Status da sua conta</p>
+                  <p><strong>aguardando liberação</strong> · aguardando confirmação do pagamento</p>
+                </div>
+                <p>
+                  Já pagou? Avise o administrador com seu nome e o e-mail desta conta. Assim que ele ativar você no painel, toque em “Atualizar acesso” aqui em cima e suas promoções aparecem.
+                </p>
+              </section>
+            )
+          ) : (
+            <section className="card account-card" aria-label="Minha conta">
+              <h2>Minha conta</h2>
+              <dl className="account-list">
+                <div className="account-row"><dt>Nome</dt><dd>{me.name}</dd></div>
+                <div className="account-row"><dt>E-mail</dt><dd>{me.email}</dd></div>
+                <div className="account-row"><dt>Plano</dt><dd>{myPlan ? `${myPlan.name} · ${brl(myPlan.priceCents)}` : me.planSlug}</dd></div>
+                <div className="account-row"><dt>Status</dt><dd>{isActive ? 'Acesso liberado' : 'Aguardando liberação'}</dd></div>
+              </dl>
+              {!isActive && myPaymentUrl && (
+                <a className="btn btn-full" href={myPaymentUrl} target="_blank" rel="noreferrer">
+                  <Bolt /> Pagar {myPlan?.name ?? 'meu plano'} no Mercado Pago
+                </a>
+              )}
+              <button type="button" className="btn btn-outline btn-full account-logout" onClick={onLogout}>Sair da conta</button>
+            </section>
+          )}
+
+          {renderAdmin()}
+        </main>
+      </div>
+    );
+  }
+
+  // ---------- Loja (página pública) ----------
   return (
     <div className="page">
       <header className="hero">
@@ -179,150 +437,102 @@ export default function App() {
         <section id="assinante" className="card" aria-label="Área do Assinante">
           <div className="card-inner">
             <h2><Bolt /> Área do Assinante</h2>
-            <p className="hint">
-              {tab === 'criar'
-                ? 'Crie sua conta você mesmo: coloque seu nome, e-mail e senha e escolha seu plano. Sua conta fica salva na hora, mas o acesso às promoções só libera depois que você pagar e o administrador ativar.'
-                : 'Entre com o e-mail e a senha da sua conta. Se seu acesso já foi liberado pelo administrador, você vê as promoções aqui dentro. Se ainda não, você vê o aviso de aguardando liberação.'}
-            </p>
-            <div className="tabs" role="group" aria-label="Entrar ou criar conta">
-              <button type="button" className={tab === 'entrar' ? 'active' : ''} aria-pressed={tab === 'entrar'} onClick={() => setTab('entrar')}>Entrar</button>
-              <button type="button" className={tab === 'criar' ? 'active' : ''} aria-pressed={tab === 'criar'} onClick={() => setTab('criar')}>Criar conta</button>
-            </div>
-            {tab === 'criar' ? (
-              <form onSubmit={onRegister}>
-                <div className="how">
-                  <p>Como funciona</p>
-                  <ol>
-                    <li>Você cria sua conta aqui com nome, e-mail e senha.</li>
-                    <li>Você paga o plano escolhido pelo Mercado Pago (Pix ou cartão).</li>
-                    <li>O administrador confere o pagamento e ativa sua conta — aí você entra e vê as promoções.</li>
-                  </ol>
-                  <p className="note">Sua conta já fica salva na hora do cadastro, mas fica como <strong>aguardando liberação</strong> até a ativação.</p>
-                </div>
-                <div>
-                  <label htmlFor="nome">Seu nome</label>
-                  <input id="nome" placeholder="Seu nome completo" autoComplete="name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required />
-                </div>
-                <div>
-                  <label htmlFor="email">Seu e-mail (será seu login)</label>
-                  <input id="email" placeholder="seu@email.com" type="email" autoComplete="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required />
-                </div>
-                <div>
-                  <label htmlFor="plano">Escolha seu plano</label>
-                  <select id="plano" aria-label="Escolha seu plano" value={form.planSlug} onChange={e => setForm({ ...form, planSlug: e.target.value })}>
-                    {(plans.length > 0 ? plans : [
-                      { slug: 'mensal', name: 'Mensal', priceCents: 1390, available: true },
-                      { slug: 'trimestral', name: 'Trimestral', priceCents: 2790, available: true },
-                      { slug: 'vitalicio', name: 'Vitalício', priceCents: 12785, available: true },
-                    ]).map((p: any) => (
-                      <option key={p.slug} value={p.slug} disabled={p.available === false}>
-                        {p.name} — {brl(p.priceCents)}{p.available === false ? ' (indisponível)' : ''}
-                      </option>
-                    ))}
-                  </select>
-                  {selectedPlan && (
-                    <p className="plan-hint">
-                      {PLAN_BLURB[selectedPlan.slug] ?? selectedPlan.description} · {selectedPlan.durationMonths === null ? 'pagamento único, acesso para sempre' : selectedPlan.durationMonths === 1 ? '1 mês de acesso' : `${selectedPlan.durationMonths} meses de acesso`}
-                    </p>
-                  )}
-                </div>
-                <div>
-                  <label htmlFor="whatsapp">WhatsApp (opcional)</label>
-                  <input id="whatsapp" placeholder="(11) 99999-9999" autoComplete="tel" value={form.whatsapp} onChange={e => setForm({ ...form, whatsapp: e.target.value })} />
-                </div>
-                <div>
-                  <label htmlFor="senha">Crie sua senha</label>
-                  <input id="senha" placeholder="Mínimo 6 caracteres" type="password" autoComplete="new-password" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} required />
-                </div>
-                <div>
-                  <label htmlFor="confirmar">Repita sua senha</label>
-                  <input id="confirmar" placeholder="A mesma senha de novo" type="password" autoComplete="new-password" value={form.confirm} onChange={e => setForm({ ...form, confirm: e.target.value })} required />
-                </div>
-                <button className="btn btn-full" type="submit">Criar conta</button>
-                <p className="note">
-                  Ao criar a conta, você vai direto para sua área com o aviso de aguardando liberação e o botão para pagar seu plano. Já tem conta?{' '}
-                  <button type="button" className="link-btn" onClick={() => setTab('entrar')}>Entrar</button>
-                </p>
-              </form>
+            {me ? (
+              <>
+                <p className="hint">Você já está logado como <strong>{me.name}</strong> ({isActive ? 'acesso liberado' : 'aguardando liberação'}).</p>
+                <button type="button" className="btn btn-full" onClick={() => setView('assinante')}>Abrir minha área</button>
+                <button type="button" className="btn btn-outline btn-full" onClick={onLogout}>Sair da conta</button>
+              </>
             ) : (
-              <form onSubmit={onLogin}>
-                <div>
-                  <label htmlFor="login-email">E-mail</label>
-                  <input id="login-email" placeholder="seu@email.com" type="email" autoComplete="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required />
-                </div>
-                <div>
-                  <label htmlFor="login-senha">Senha</label>
-                  <input id="login-senha" placeholder="Sua senha" type="password" autoComplete="current-password" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} required />
-                </div>
-                <button className="btn btn-full" type="submit">Entrar</button>
-                <p className="note">
-                  Ainda não tem conta? Toque em{' '}
-                  <button type="button" className="link-btn" onClick={() => setTab('criar')}>Criar conta</button>{' '}
-                  aqui em cima, faça seu cadastro e pague seu plano pelo Mercado Pago. Seu acesso libera quando o administrador confirmar o pagamento e ativar você.
+              <>
+                <p className="hint">
+                  {tab === 'criar'
+                    ? 'Crie sua conta você mesmo: coloque seu nome, e-mail e senha e escolha seu plano. Sua conta fica salva na hora, mas o acesso às promoções só libera depois que você pagar e o administrador ativar.'
+                    : 'Entre com o e-mail e a senha da sua conta. Se seu acesso já foi liberado pelo administrador, você vê as promoções aqui dentro. Se ainda não, você vê o aviso de aguardando liberação.'}
                 </p>
-              </form>
+                <div className="tabs" role="group" aria-label="Entrar ou criar conta">
+                  <button type="button" className={tab === 'entrar' ? 'active' : ''} aria-pressed={tab === 'entrar'} onClick={() => setTab('entrar')}>Entrar</button>
+                  <button type="button" className={tab === 'criar' ? 'active' : ''} aria-pressed={tab === 'criar'} onClick={() => setTab('criar')}>Criar conta</button>
+                </div>
+                {tab === 'criar' ? (
+                  <form onSubmit={onRegister}>
+                    <div className="how">
+                      <p>Como funciona</p>
+                      <ol>
+                        <li>Você cria sua conta aqui com nome, e-mail e senha.</li>
+                        <li>Você paga o plano escolhido pelo Mercado Pago (Pix ou cartão).</li>
+                        <li>O administrador confere o pagamento e ativa sua conta — aí você entra e vê as promoções.</li>
+                      </ol>
+                      <p className="note">Sua conta já fica salva na hora do cadastro, mas fica como <strong>aguardando liberação</strong> até a ativação.</p>
+                    </div>
+                    <div>
+                      <label htmlFor="nome">Seu nome</label>
+                      <input id="nome" placeholder="Seu nome completo" autoComplete="name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required />
+                    </div>
+                    <div>
+                      <label htmlFor="email">Seu e-mail (será seu login)</label>
+                      <input id="email" placeholder="seu@email.com" type="email" autoComplete="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required />
+                    </div>
+                    <div>
+                      <label htmlFor="plano">Escolha seu plano</label>
+                      <select id="plano" aria-label="Escolha seu plano" value={form.planSlug} onChange={e => setForm({ ...form, planSlug: e.target.value })}>
+                        {(plans.length > 0 ? plans : [
+                          { slug: 'mensal', name: 'Mensal', priceCents: 1390, available: true },
+                          { slug: 'trimestral', name: 'Trimestral', priceCents: 2790, available: true },
+                          { slug: 'vitalicio', name: 'Vitalício', priceCents: 12785, available: true },
+                        ]).map((p: any) => (
+                          <option key={p.slug} value={p.slug} disabled={p.available === false}>
+                            {p.name} — {brl(p.priceCents)}{p.available === false ? ' (indisponível)' : ''}
+                          </option>
+                        ))}
+                      </select>
+                      {selectedPlan && (
+                        <p className="plan-hint">
+                          {PLAN_BLURB[selectedPlan.slug] ?? selectedPlan.description} · {selectedPlan.durationMonths === null ? 'pagamento único, acesso para sempre' : selectedPlan.durationMonths === 1 ? '1 mês de acesso' : `${selectedPlan.durationMonths} meses de acesso`}
+                        </p>
+                      )}
+                    </div>
+                    <div>
+                      <label htmlFor="whatsapp">WhatsApp (opcional)</label>
+                      <input id="whatsapp" placeholder="(11) 99999-9999" autoComplete="tel" value={form.whatsapp} onChange={e => setForm({ ...form, whatsapp: e.target.value })} />
+                    </div>
+                    <div>
+                      <label htmlFor="senha">Crie sua senha</label>
+                      <input id="senha" placeholder="Mínimo 6 caracteres" type="password" autoComplete="new-password" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} required />
+                    </div>
+                    <div>
+                      <label htmlFor="confirmar">Repita sua senha</label>
+                      <input id="confirmar" placeholder="A mesma senha de novo" type="password" autoComplete="new-password" value={form.confirm} onChange={e => setForm({ ...form, confirm: e.target.value })} required />
+                    </div>
+                    <button className="btn btn-full" type="submit">Criar conta</button>
+                    <p className="note">
+                      Ao criar a conta, você vai direto para sua área com o aviso de aguardando liberação e o botão para pagar seu plano. Já tem conta?{' '}
+                      <button type="button" className="link-btn" onClick={() => setTab('entrar')}>Entrar</button>
+                    </p>
+                  </form>
+                ) : (
+                  <form onSubmit={onLogin}>
+                    <div>
+                      <label htmlFor="login-email">E-mail</label>
+                      <input id="login-email" placeholder="seu@email.com" type="email" autoComplete="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required />
+                    </div>
+                    <div>
+                      <label htmlFor="login-senha">Senha</label>
+                      <input id="login-senha" placeholder="Sua senha" type="password" autoComplete="current-password" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} required />
+                    </div>
+                    <button className="btn btn-full" type="submit">Entrar</button>
+                    <p className="note">
+                      Ainda não tem conta? Toque em{' '}
+                      <button type="button" className="link-btn" onClick={() => setTab('criar')}>Criar conta</button>{' '}
+                      aqui em cima, faça seu cadastro e pague seu plano pelo Mercado Pago. Seu acesso libera quando o administrador confirmar o pagamento e ativar você.
+                    </p>
+                  </form>
+                )}
+              </>
             )}
             {msg && <p className="msg" role="status">{msg}</p>}
-            {me && <p className="logged">Logado como {me.name} — status: {me.status === 'ativo' ? 'acesso liberado' : 'aguardando liberação'}</p>}
           </div>
         </section>
-
-        {me && me.status !== 'ativo' && (
-          <section id="aguardando" className="waiting" aria-label="Aguardando liberação">
-            <Bolt className="bolt-big" />
-            <h2>Aguardando liberação</h2>
-            <p className="waiting-hot">Aguardando confirmação do pagamento</p>
-            <p>
-              Sua conta foi criada e está salva, mas seu acesso ainda está bloqueado. Ele só libera depois que você pagar seu plano e o administrador confirmar o pagamento e ativar você no painel.
-            </p>
-            {myPlan && (
-              <div className="my-plan">
-                <p className="label">Seu plano</p>
-                <p className="name">{myPlan.name} · {brl(myPlan.priceCents)}</p>
-                <p className="note">{PLAN_BLURB[myPlan.slug] ?? myPlan.description}</p>
-                {myPaymentUrl && (
-                  <a className="btn btn-full" href={myPaymentUrl} target="_blank" rel="noreferrer">
-                    <Bolt /> Pagar {myPlan.name} no Mercado Pago
-                  </a>
-                )}
-                <p className="note">Pagamento pelo Mercado Pago com Pix e cartão: Mensal R$ 13,90 · Trimestral R$ 27,90 · Vitalício R$ 127,85. Use o mesmo e-mail da sua conta se o checkout pedir.</p>
-              </div>
-            )}
-            <p>
-              Já pagou? Avise o administrador com seu nome e o e-mail desta conta. Assim que ele ativar você no painel, suas promoções aparecem aqui quando você entrar de novo.
-            </p>
-          </section>
-        )}
-
-        {me && me.status === 'ativo' && (
-          <section className="deals" aria-label="Promoções para assinantes">
-            <h2 className="section-title"><Bolt /> Suas promoções</h2>
-            <p className="deals-sub">{myDeals.length} {myDeals.length === 1 ? 'oferta liberada para você' : 'ofertas liberadas para você'}</p>
-            {myDeals.length === 0 ? (
-              <p className="msg">Nenhuma oferta no ar ainda. Seu acesso está liberado — volte em instantes.</p>
-            ) : (
-              <div className="deal-grid">
-                {myDeals.map((d: any) => (
-                  <article key={d.id} className="deal">
-                    <div className="deal-head">
-                      <span className="store-pill">{d.store}</span>
-                      {d.discountPercent ? <span className="off-pill">-{d.discountPercent}%</span> : null}
-                    </div>
-                    {d.imageUrl ? <img src={d.imageUrl} alt={`Foto do produto: ${d.title}`} loading="lazy" /> : null}
-                    <h3>{d.title}</h3>
-                    {d.notes ? <p className="deal-notes">{d.notes}</p> : null}
-                    <div className="deal-price">
-                      {d.oldPriceCents && d.oldPriceCents > d.priceCents ? <span className="old">{brl(d.oldPriceCents)}</span> : null}
-                      <strong>{brl(d.priceCents)}</strong>
-                    </div>
-                    {d.coupon ? <p className="coupon">Cupom: {d.coupon}</p> : null}
-                    <a className="btn btn-full" href={d.url} target="_blank" rel="noreferrer"><Bolt /> Ver oferta</a>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
-        )}
 
         <section id="planos" className="plans" aria-label="Planos de assinatura">
           <h2>Assine e não perca <span className="hot">nenhuma</span></h2>
@@ -356,79 +566,7 @@ export default function App() {
           </div>
         </section>
 
-        {showAdmin && (
-        <section id="admin" className="card admin">
-          <h2>Área do Administrador</h2>
-          <p className="hint">Só para o administrador do site. Use o código para ver os assinantes e ativar quem pagou.</p>
-
-          {!state?.hasAdminCode ? (
-            <form onSubmit={onSetupAdmin}>
-              <div>
-                <label htmlFor="novo-codigo-admin">Criar código de administrador</label>
-                <input id="novo-codigo-admin" placeholder="Crie um código com ao menos 4 caracteres" type="password" value={newAdminCode} onChange={e => setNewAdminCode(e.target.value)} required minLength={4} />
-              </div>
-              <button className="btn btn-full" type="submit" disabled={adminBusy}>{adminBusy ? 'Criando…' : 'Criar código de administrador'}</button>
-              <p className="note">Ainda não há código de administrador neste site. Crie um agora e guarde-o com você — é ele que abre este painel.</p>
-            </form>
-          ) : !adminData ? (
-            <form onSubmit={onAdminLogin}>
-              <div>
-                <label htmlFor="codigo-admin">Código de administrador</label>
-                <input id="codigo-admin" placeholder="Digite o código de administrador" type="password" value={adminCode} onChange={e => setAdminCode(e.target.value)} required />
-              </div>
-              <button className="btn btn-full" type="submit" disabled={adminBusy}>{adminBusy ? 'Entrando…' : 'Entrar no painel'}</button>
-            </form>
-          ) : (
-            <div>
-              <div className="admin-head">
-                <p className="logged">Painel do administrador</p>
-                <button type="button" className="btn-small" onClick={onAdminLogout}>Sair do painel</button>
-              </div>
-
-              <h3 className="admin-title">Assinantes ({(adminData.subscribers ?? []).length})</h3>
-              {(adminData.subscribers ?? []).length === 0 ? (
-                <p className="note">Nenhum assinante cadastrado ainda.</p>
-              ) : (adminData.subscribers ?? []).map((s: any) => (
-                <article key={s.id} className="admin-item">
-                  <div>
-                    <strong>{s.name}</strong>
-                    <div className="admin-meta">{s.email}</div>
-                    <div className="admin-meta">Plano: {s.planSlug}{s.whatsapp ? ` — WhatsApp: ${s.whatsapp}` : ''}</div>
-                    <span className={s.status === 'ativo' ? 'status-pill active' : 'status-pill'}>{s.status}</span>
-                  </div>
-                  <button type="button" className="btn-small" onClick={() => onToggleSubscriber(s)} disabled={adminBusy}>
-                    {s.status === 'ativo' ? 'Desativar' : 'Ativar'}
-                  </button>
-                </article>
-              ))}
-
-              <h3 className="admin-title">Ofertas ({(adminData.deals ?? []).length})</h3>
-              {(adminData.deals ?? []).length === 0 ? (
-                <p className="note">Nenhuma oferta cadastrada ainda.</p>
-              ) : (adminData.deals ?? []).map((d: any) => (
-                <article key={d.id} className="admin-item">
-                  <div>
-                    <strong>{d.title}</strong>
-                    <div className="admin-meta">{d.store} — {brl(d.priceCents)}{d.oldPriceCents ? ` (de ${brl(d.oldPriceCents)})` : ''}</div>
-                    <span className={d.active ? 'status-pill active' : 'status-pill'}>{d.active ? 'ativa' : 'inativa'}</span>
-                  </div>
-                </article>
-              ))}
-
-              <h3 className="admin-title">Planos</h3>
-              {(adminData.plans ?? []).map((p: any) => (
-                <article key={p.slug} className="admin-item">
-                  <div>
-                    <strong>{p.name}</strong>
-                    <div className="admin-meta">{brl(p.priceCents)}{p.available === false ? ' — indisponível' : ''}</div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-          {adminMsg && <p className="msg" role="status">{adminMsg}</p>}
-        </section>
-        )}
+        {renderAdmin()}
 
         <footer className="footer">
           <p><Bolt /> Promoção Relâmpago — ofertas só para assinantes com acesso liberado; preços conferidos na postagem e podem mudar na loja.</p>
