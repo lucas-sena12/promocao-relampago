@@ -6,4 +6,4 @@ COPY src ./src
 COPY drizzle ./drizzle
 ENV NODE_ENV=production
 EXPOSE 3000
-CMD ["bun", "src/server.ts"]
+CMD ["sh", "-c", "bun src/migrate.ts && bun src/seed.ts && bun src/server.ts"]
