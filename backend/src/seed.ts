@@ -142,6 +142,20 @@ const NEW_40 = [
   { title: 'Mochila Puma Phase Backpack', store: 'Mercado Livre', oldPriceCents: 19999, priceCents: 11300, coupon: '', url: 'https://www.promobit.com.br/oferta/mochila-puma-phase-backpack-3299025/', imageUrl: 'https://catalog.livelo.com.br/GRM%2FPRD5326654%2FSKU6750697%2FLARGE%2F1629586207%2FMochila-Puma-Phase-Backpack-Unissex--Preto-nico-Preto.jpeg', active: true, featured: false },
 ];
 
+// Ofertas diárias 12/12/2026 — 8 novas de tudo, COM foto, verificadas nas
+// páginas de oferta do Promobit indicadas em cada url na manhã de
+// 12/12/2026. Total esperado: 76 + 8 = 84 ofertas ativas.
+const NEW_DAILY_DEC12 = [
+  { title: 'Notebook Dell Inspiron I15-I1300-A30P 15.6" Full HD, 13ª Gen Intel Core i5, 8GB, 512GB SSD, Win 11, Preto Carbono', store: 'Amazon', oldPriceCents: 450000, priceCents: 379900, coupon: '', url: 'https://www.promobit.com.br/oferta/notebook-dell-inspiron-i15-i1300-a30p-156-full-hd-13-gen-intel-core-i5-8gb-512gb-ssd-win-11-preto-carbono-3318670/', imageUrl: 'https://i.promobit.com.br/168/594509128817970795242319081435.jpg', active: true, featured: false },
+  { title: 'Perfume Armani Sì Passione EDP 50ml Feminino', store: 'Mercado Livre', oldPriceCents: 90900, priceCents: 41500, coupon: 'BOASFESTAS', url: 'https://www.promobit.com.br/oferta/perfume-armani-si-passione-edp-50ml-feminino-3318707/', imageUrl: 'https://i.promobit.com.br/168/683067319317970798892921566468.png', active: true, featured: false },
+  { title: 'Airfryer Wap Prosdócimo Af01 4,5 Litros Visor E Luz Interna', store: 'Mercado Livre', oldPriceCents: 38100, priceCents: 23800, coupon: '', url: 'https://www.promobit.com.br/oferta/airfryer-wap-prosdocimo-af01-45-litros-visor-e-luz-interna-3318688/', imageUrl: 'https://i.promobit.com.br/168/247678051817970797136989600872.png', active: true, featured: false },
+  { title: 'Tenis Kappa Pulse RX Corrida Conforto', store: 'Mercado Livre', oldPriceCents: 28999, priceCents: 9200, coupon: '', url: 'https://www.promobit.com.br/oferta/tenis-kappa-pulse-rx-corrida-conforto-3318689/', imageUrl: 'https://i.promobit.com.br/168/390423461917970797077189300794.png', active: true, featured: false },
+  { title: 'Ração pra Cães Adultos Special sabor Frango e Carne 15kg Golden', store: 'Shopee', oldPriceCents: 19490, priceCents: 9900, coupon: 'resgate em https://promoby.me/8wx4y1omai', url: 'https://www.promobit.com.br/oferta/racao-pra-caes-adultos-special-sabor-frango-e-carne-15kg-golden-3317628/', imageUrl: 'https://i.promobit.com.br/168/480154507317970465478434284399.jpg', active: true, featured: false },
+  { title: 'Jogo De Detetive Estrela Com Aplicativo', store: 'Amazon', oldPriceCents: 11999, priceCents: 5715, coupon: '', url: 'https://www.promobit.com.br/oferta/jogo-de-detetive-estrela-com-aplicativo-3318081/', imageUrl: 'https://i.promobit.com.br/168/246360426417970748535298057697.png', active: true, featured: false },
+  { title: 'Aspirador Britania 2 Em1 Bas14a 12.5 L 1500w', store: 'Mercado Livre', oldPriceCents: 35479, priceCents: 14300, coupon: '', url: 'https://www.promobit.com.br/oferta/aspirador-britania-2-em1-bas14a-125-l-1500w-3318680/', imageUrl: 'https://i.promobit.com.br/168/792962872117970798898864427909.png', active: true, featured: false },
+  { title: 'iCLAMPER Energia 5 Tomadas Lcf Preto Filtro De Linha E Protetor Elétrico Dps Bivolt', store: 'Shopee', oldPriceCents: 7300, priceCents: 4900, coupon: 'resgate em https://promoby.me/twxirfuef3', url: 'https://www.promobit.com.br/oferta/iclamper-energia-5-tomadas-lcf-preto-filtro-de-linha-e-protetor-eletrico-dps-bivolt-3318708/', imageUrl: 'https://i.promobit.com.br/168/618588739417970798907513838297.jpg', active: true, featured: false },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -151,13 +165,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40]);
-  console.log('Seed aplicado: 3 planos + links de produção + 76 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12]);
+  console.log('Seed aplicado: 3 planos + links de produção + 84 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -180,7 +194,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
