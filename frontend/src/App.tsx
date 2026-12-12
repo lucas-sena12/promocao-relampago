@@ -22,6 +22,41 @@ function planPeriod(p: any): string {
   return `por ${p.durationMonths} meses de acesso`;
 }
 
+// Categorias derivadas do título/loja (sem mudar o banco), estilo app.
+const CATEGORIES = ['Todas', 'Eletrônicos', 'Perfume/Beleza', 'Cozinha/Casa', 'Roupas/Esporte', 'Pet', 'Brinquedos', 'Outros'] as const;
+
+function normalizeText(s: unknown): string {
+  return String(s ?? '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '');
+}
+
+function dealCategory(d: any): string {
+  const t = normalizeText(`${d?.title ?? ''} ${d?.store ?? ''}`);
+  const has = (...words: string[]) => words.some((w) => t.includes(w));
+  // "racao" como palavra solta, para não casar com "reparacao"/"decoracao".
+  if (/(^|\s)racao\s/.test(t) || has('whiskas', 'dog chow', 'purina', 'para caes', 'para gatos')) return 'Pet';
+  if (has('jogo de tabuleiro', 'copag', 'marvel comic', 'brinquedo')) return 'Brinquedos';
+  if (has('perfume', 'eau de toilette', 'serum', 'kerastase', 'leave-in', 'elseve', "l'oreal", 'capilar')) return 'Perfume/Beleza';
+  if (has('camiseta', 'mizuno', 'puma', 'treino', 'halteres', 'kettlebell', 'esportiv', 'flexoes', 'tenis', 'roupa')) return 'Roupas/Esporte';
+  if (has('grill', 'sanduicheira', 'churrasqueira', 'cozinha', 'arvore de natal', 'decoracao', 'ferramentas', 'chave catraca', 'soquetes', 'air fryer', 'casa')) return 'Cozinha/Casa';
+  if (has('fone', 'headset', 'teclado', 'mouse', 'smartwatch', 'caixa de som', 'power bank', 'controle sem fio', 'dualsense', 'ssd', 'webcam', 'buds', 'monitor', 'notebook', 'tablet', 'bluetooth', 'gamer', 'jbl', 'logitech', 'galaxy')) return 'Eletrônicos';
+  return 'Outros';
+}
+
+function dealKey(d: any): string {
+  return String(d?.id ?? d?.url ?? d?.title ?? '');
+}
+
+function HeartIcon({ filled }: { filled: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="heart-icon" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+    </svg>
+  );
+}
+
 /**
  * Visual do site original, em tema ESCURO a pedido do Lucas: fundo preto,
  * Archivo, GRUPO DE OFERTAS em laranja, RELÂMPAGO com destaque amarelo
@@ -43,9 +78,24 @@ export default function App() {
   const [myDeals, setMyDeals] = useState<any[]>([]);
   // Tela atual: 'loja' (página pública) ou 'assinante' (painel em tela cheia).
   const [view, setView] = useState<'loja' | 'assinante'>('loja');
-  // Aba interna do painel do assinante: promoções ou minha conta.
-  const [subscriberTab, setSubscriberTab] = useState<'promocoes' | 'conta'>('promocoes');
-  const [storeFilter, setStoreFilter] = useState('Todas');
+  // Abas internas do painel do assinante: promoções, favoritos ou minha conta.
+  const [subscriberTab, setSubscriberTab] = useState<'promocoes' | 'favoritos' | 'conta'>('promocoes');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState<string>('Todas');
+  const [favorites, setFavorites] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem('pr-favoritos');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.map(String) : [];
+    } catch { return []; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem('pr-favoritos', JSON.stringify(favorites)); } catch { /* sem armazenamento */ }
+  }, [favorites]);
+  function toggleFavorite(d: any) {
+    const key = dealKey(d);
+    setFavorites((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
+  }
   const [refreshBusy, setRefreshBusy] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '', whatsapp: '', planSlug: 'mensal' });
   // PWA: botão "Instalar app" (evento beforeinstallprompt do Chrome/Android).
@@ -166,7 +216,8 @@ export default function App() {
       setMe({ name: data.name ?? form.name, email: data.email ?? form.email, planSlug: data.planSlug ?? form.planSlug, status: data.status ?? 'inativo', paymentUrl: data.paymentUrl });
       setMyDeals([]);
       setSubscriberTab('promocoes');
-      setStoreFilter('Todas');
+      setCategoryFilter('Todas');
+      setSearchQuery('');
       setView('assinante');
       setMsg('Conta criada! Ela já está salva, aguardando liberação. Pague seu plano aqui na sua área para o administrador ativar seu acesso.');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -179,7 +230,8 @@ export default function App() {
       setMe(data.subscriber);
       setMyDeals(data.deals ?? []);
       setSubscriberTab('promocoes');
-      setStoreFilter('Todas');
+      setCategoryFilter('Todas');
+      setSearchQuery('');
       setView('assinante');
       setMsg(data.subscriber.status === 'ativo' ? 'Bem-vindo! Você já tem acesso às promoções.' : 'Aguardando liberação — aguarde a confirmação do pagamento e a ativação pelo administrador.');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -212,27 +264,92 @@ export default function App() {
   const myPaymentUrl = me?.paymentUrl ?? myPlan?.paymentUrl;
   const isActive = me?.status === 'ativo';
   const firstName = me?.name ? String(me.name).trim().split(/\s+/)[0] : '';
-  const stores: string[] = Array.from(new Set(myDeals.map((d: any) => d.store).filter(Boolean)));
   const featuredDeals = myDeals.filter((d: any) => d.featured);
-  const visibleDeals = storeFilter === 'Todas' ? myDeals : myDeals.filter((d: any) => d.store === storeFilter);
+  const favoriteDeals = myDeals.filter((d: any) => favorites.includes(dealKey(d)));
+  const isFiltering = searchQuery.trim() !== '' || categoryFilter !== 'Todas';
+  function filterDeals(list: any[]) {
+    const q = normalizeText(searchQuery.trim());
+    return list.filter((d: any) => {
+      if (categoryFilter !== 'Todas' && dealCategory(d) !== categoryFilter) return false;
+      if (!q) return true;
+      return normalizeText(`${d.title ?? ''} ${d.store ?? ''} ${dealCategory(d)}`).includes(q);
+    });
+  }
+  const visibleDeals = filterDeals(myDeals);
+  const visibleFavorites = filterDeals(favoriteDeals);
 
   function renderDeal(d: any) {
+    const discount = d.discountPercent
+      ?? (d.oldPriceCents && d.oldPriceCents > d.priceCents
+        ? Math.round((1 - d.priceCents / d.oldPriceCents) * 100)
+        : 0);
+    const isFavorite = favorites.includes(dealKey(d));
     return (
-      <article key={d.id} className="deal">
-        <div className="deal-head">
-          <span className="store-pill">{d.store}</span>
-          {d.discountPercent ? <span className="off-pill">-{d.discountPercent}%</span> : null}
+      <article key={dealKey(d)} className="deal">
+        <div className="deal-photo">
+          {d.imageUrl
+            ? <img src={d.imageUrl} alt={`Foto do produto: ${d.title}`} loading="lazy" />
+            : <span className="deal-photo-empty" aria-hidden="true"><Bolt /></span>}
+          {discount > 0 && <span className="off-pill">-{discount}%</span>}
+          <button
+            type="button"
+            className={isFavorite ? 'fav-btn active' : 'fav-btn'}
+            aria-pressed={isFavorite}
+            aria-label={isFavorite ? `Remover ${d.title} dos favoritos` : `Favoritar ${d.title}`}
+            title={isFavorite ? 'Remover dos favoritos' : 'Favoritar'}
+            onClick={() => toggleFavorite(d)}
+          >
+            <HeartIcon filled={isFavorite} />
+          </button>
         </div>
-        {d.imageUrl ? <img src={d.imageUrl} alt={`Foto do produto: ${d.title}`} loading="lazy" /> : null}
-        <h3>{d.title}</h3>
-        {d.notes ? <p className="deal-notes">{d.notes}</p> : null}
-        <div className="deal-price">
-          {d.oldPriceCents && d.oldPriceCents > d.priceCents ? <span className="old">{brl(d.oldPriceCents)}</span> : null}
-          <strong>{brl(d.priceCents)}</strong>
+        <div className="deal-body">
+          <p className="deal-meta">{d.store} · {dealCategory(d)}</p>
+          <h3>{d.title}</h3>
+          {d.featured && <p className="deal-flag"><Bolt /> Destaque de hoje</p>}
+          {d.notes ? <p className="deal-notes">{d.notes}</p> : null}
+          <div className="deal-price">
+            {d.oldPriceCents && d.oldPriceCents > d.priceCents ? <span className="old">{brl(d.oldPriceCents)}</span> : null}
+            <strong>{brl(d.priceCents)}</strong>
+          </div>
+          {d.coupon ? <p className="coupon">Cupom: {d.coupon}</p> : null}
+          <a className="btn btn-full deal-cta" href={d.url} target="_blank" rel="noreferrer">Ver oferta <span aria-hidden="true">↗</span></a>
         </div>
-        {d.coupon ? <p className="coupon">Cupom: {d.coupon}</p> : null}
-        <a className="btn btn-full" href={d.url} target="_blank" rel="noreferrer"><Bolt /> Ver oferta</a>
       </article>
+    );
+  }
+
+  function renderSearchAndCategories() {
+    return (
+      <>
+        <div className="deal-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="search-icon" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Buscar por produto ou loja"
+            aria-label="Buscar por produto ou loja"
+          />
+          {searchQuery && (
+            <button type="button" className="search-clear" aria-label="Limpar busca" onClick={() => setSearchQuery('')}>×</button>
+          )}
+        </div>
+        <div className="category-chips" role="group" aria-label="Filtrar por categoria">
+          {CATEGORIES.map((c) => (
+            <button
+              key={c}
+              type="button"
+              className={categoryFilter === c ? 'chip active' : 'chip'}
+              aria-pressed={categoryFilter === c}
+              onClick={() => setCategoryFilter(c)}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      </>
     );
   }
 
@@ -316,7 +433,7 @@ export default function App() {
   // ---------- Painel do assinante em tela cheia (igual ao original) ----------
   if (view === 'assinante' && me) {
     return (
-      <div className="page">
+      <div className="page dash-page">
         <div className="dash-topbar">
           <p className="dash-brand"><Bolt /> Promoção Relâmpago</p>
           <div className="dash-top-actions">
@@ -347,26 +464,39 @@ export default function App() {
 
           <div className="tabs dash-tabs" role="group" aria-label="Abas da sua área">
             <button type="button" className={subscriberTab === 'promocoes' ? 'active' : ''} aria-pressed={subscriberTab === 'promocoes'} onClick={() => setSubscriberTab('promocoes')}>Minhas promoções</button>
+            <button type="button" className={subscriberTab === 'favoritos' ? 'active' : ''} aria-pressed={subscriberTab === 'favoritos'} onClick={() => setSubscriberTab('favoritos')}>Favoritos{favoriteDeals.length > 0 ? ` (${favoriteDeals.length})` : ''}</button>
             <button type="button" className={subscriberTab === 'conta' ? 'active' : ''} aria-pressed={subscriberTab === 'conta'} onClick={() => setSubscriberTab('conta')}>Minha conta</button>
           </div>
 
-          {subscriberTab === 'promocoes' ? (
+          {subscriberTab !== 'conta' ? (
             isActive ? (
-              <section className="deals dash-deals" aria-label="Promoções para assinantes">
-                <h2 className="section-title"><Bolt /> Suas promoções</h2>
-                <p className="deals-sub">{myDeals.length} {myDeals.length === 1 ? 'oferta liberada para você' : 'ofertas liberadas para você'}</p>
-                {stores.length > 2 && (
-                  <div className="store-chips" role="group" aria-label="Filtrar por loja">
-                    {['Todas', ...stores].map((s) => (
-                      <button key={s} type="button" className={storeFilter === s ? 'chip active' : 'chip'} aria-pressed={storeFilter === s} onClick={() => setStoreFilter(s)}>{s}</button>
-                    ))}
-                  </div>
-                )}
-                {myDeals.length === 0 ? (
+              <section className="deals dash-deals" aria-label={subscriberTab === 'favoritos' ? 'Suas ofertas favoritas' : 'Promoções para assinantes'}>
+                <h2 className="section-title"><Bolt /> {subscriberTab === 'favoritos' ? 'Favoritos' : 'Suas promoções'}</h2>
+                <p className="deals-sub">
+                  {subscriberTab === 'favoritos'
+                    ? `${visibleFavorites.length} ${visibleFavorites.length === 1 ? 'favorito encontrado' : 'favoritos encontrados'}`
+                    : isFiltering
+                      ? `${visibleDeals.length} ${visibleDeals.length === 1 ? 'oferta encontrada' : 'ofertas encontradas'}`
+                      : `${myDeals.length} ${myDeals.length === 1 ? 'oferta liberada para você' : 'ofertas liberadas para você'}`}
+                </p>
+                {renderSearchAndCategories()}
+                {subscriberTab === 'favoritos' ? (
+                  favoriteDeals.length === 0 ? (
+                    <p className="msg">Você ainda não favoritou nenhuma oferta. Toque no coração de um produto em “Minhas promoções” e ele aparece aqui.</p>
+                  ) : visibleFavorites.length === 0 ? (
+                    <p className="msg">Nenhum favorito encontrado para essa busca/categoria. Tente outro termo ou toque em “Todas”.</p>
+                  ) : (
+                    <div className="deal-grid">{visibleFavorites.map(renderDeal)}</div>
+                  )
+                ) : myDeals.length === 0 ? (
                   <p className="msg">Nenhuma oferta no ar ainda. Seu acesso está liberado — volte em instantes.</p>
+                ) : visibleDeals.length === 0 ? (
+                  <p className="msg">Nenhuma oferta encontrada para essa busca/categoria. Tente outro termo ou toque em “Todas”.</p>
+                ) : isFiltering ? (
+                  <div className="deal-grid">{visibleDeals.map(renderDeal)}</div>
                 ) : (
                   <>
-                    {featuredDeals.length > 0 && storeFilter === 'Todas' && (
+                    {featuredDeals.length > 0 && (
                       <>
                         <h3 className="deals-subtitle">Destaques de hoje</h3>
                         <div className="deal-grid">{featuredDeals.map(renderDeal)}</div>
@@ -374,7 +504,7 @@ export default function App() {
                       </>
                     )}
                     <div className="deal-grid">
-                      {(storeFilter === 'Todas' ? myDeals.filter((d: any) => !d.featured || featuredDeals.length === 0) : visibleDeals).map(renderDeal)}
+                      {myDeals.filter((d: any) => !d.featured || featuredDeals.length === 0).map(renderDeal)}
                     </div>
                   </>
                 )}
@@ -429,6 +559,17 @@ export default function App() {
 
           {renderAdmin()}
         </main>
+        <nav className="dash-bottom-nav" aria-label="Navegação da sua área">
+          <button type="button" className={subscriberTab === 'promocoes' ? 'active' : ''} aria-pressed={subscriberTab === 'promocoes'} onClick={() => { setSubscriberTab('promocoes'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+            <Bolt /><span>Promoções</span>
+          </button>
+          <button type="button" className={subscriberTab === 'favoritos' ? 'active' : ''} aria-pressed={subscriberTab === 'favoritos'} onClick={() => { setSubscriberTab('favoritos'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+            <HeartIcon filled={subscriberTab === 'favoritos'} /><span>Favoritos</span>
+          </button>
+          <button type="button" className={subscriberTab === 'conta' ? 'active' : ''} aria-pressed={subscriberTab === 'conta'} onClick={() => { setSubscriberTab('conta'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+            <span className="bottom-nav-user" aria-hidden="true">●</span><span>Minha conta</span>
+          </button>
+        </nav>
       </div>
     );
   }

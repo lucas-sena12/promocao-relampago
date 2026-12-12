@@ -589,3 +589,226 @@ input:focus, select:focus { border-color: var(--accent); }
   max-width: 36rem;
 }
 .install-help strong { color: var(--text); }
+
+/* ---------- Busca, categorias e grade estilo app (print do Lucas) ---------- */
+.dash-page { padding-bottom: 6.5rem; }
+.dash-tabs { grid-template-columns: repeat(3, 1fr); }
+.dash-tabs button { padding: 0 0.375rem; font-size: 0.9375rem; }
+
+.deal-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 1rem;
+}
+.deal-search .search-icon {
+  position: absolute;
+  left: 1rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--dim);
+  pointer-events: none;
+}
+.deal-search input {
+  min-height: 3.25rem;
+  padding: 0 2.75rem 0 3rem;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 1rem;
+}
+.deal-search input::placeholder { color: var(--dim); }
+.deal-search input::-webkit-search-cancel-button { display: none; }
+.search-clear {
+  position: absolute;
+  right: 0.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.category-chips {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+  padding-bottom: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.category-chips::-webkit-scrollbar { display: none; }
+.category-chips .chip {
+  flex: 0 0 auto;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+/* Grade em 2 colunas já no celular, como no print. */
+.deal-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (min-width: 640px) { .deal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
+@media (min-width: 1024px) { .deal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.deal {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1.125rem;
+  background: var(--surface);
+}
+.deal-photo {
+  position: relative;
+  background: #ffffff;
+}
+.deal-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 0.92;
+  margin: 0;
+  padding: 0.625rem;
+  border-radius: 0;
+  object-fit: contain;
+  background: #ffffff;
+}
+.deal-photo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 0.92;
+  background: var(--surface-2);
+  color: var(--accent);
+}
+.deal-photo-empty .bolt { width: 2.5rem; height: 2.5rem; }
+.deal-photo .off-pill {
+  position: absolute;
+  top: 0.625rem;
+  left: 0.625rem;
+  padding: 0.3125rem 0.6875rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.8125rem;
+}
+.fav-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(20, 19, 16, 0.72);
+  color: #ffffff;
+}
+.fav-btn .heart-icon { width: 1.25rem; height: 1.25rem; }
+.fav-btn.active { color: var(--accent); }
+
+.deal-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0.875rem;
+}
+.deal-meta {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deal-body h3 {
+  min-height: 2.6em;
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.deal-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  align-self: flex-start;
+  margin: 0.625rem 0 0;
+  padding: 0.3125rem 0.625rem;
+  border-radius: 999px;
+  background: rgba(255, 212, 0, 0.16);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+.deal-flag .bolt { width: 0.8125rem; height: 0.8125rem; }
+.deal-body .deal-notes { font-size: 0.8125rem; }
+.deal-body .deal-price {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+.deal-body .deal-price .old { font-size: 0.875rem; }
+.deal-body .deal-price strong {
+  color: var(--accent);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.deal-body .coupon { margin: 0.375rem 0 0; font-size: 0.8125rem; }
+.deal-cta {
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+}
+
+/* Barra inferior estilo app: Promoções / Favoritos / Minha conta. */
+.dash-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  background: rgba(20, 19, 16, 0.97);
+  padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
+}
+.dash-bottom-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1875rem;
+  border: none;
+  background: none;
+  color: var(--dim);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.375rem 0.25rem;
+}
+.dash-bottom-nav button.active { color: var(--accent); }
+.dash-bottom-nav .bolt,
+.dash-bottom-nav .heart-icon { width: 1.375rem; height: 1.375rem; }
+.bottom-nav-user { font-size: 1.125rem; line-height: 1.375rem; }
+
+@media (max-width: 480px) {
+  .dash-tabs button { font-size: 0.8125rem; }
+  .deal-body { padding: 0.75rem; }
+  .deal-body .deal-price strong { font-size: 1.3125rem; }
+}
