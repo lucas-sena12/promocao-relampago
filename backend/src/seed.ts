@@ -86,15 +86,78 @@ const NEW_VARIETY = [
   { title: 'Churrasqueira Elétrica Britânia 1500W Menos Fumaça BCQ10A — 220V', store: 'Amazon', oldPriceCents: 17400, priceCents: 10791, coupon: '', url: 'https://www.amazon.com.br/dp/B0DCKD3M48', imageUrl: 'https://a-static.mlcdn.com.br/1500x1500/churrasqueira-eletrica-de-mesa-britania-1500w-de-potencia-bcq10a/magazineluiza/240305900/22f93e0421daaf8fe690476696ac50cb.jpg', active: true, featured: false },
 ];
 
+// Ofertas 37–76 — mais 40 de tudo (11/12/2026 à noite, COM foto).
+// Preços conferidos nas páginas/listagens do Promobit e lojas (Centauro,
+// Ri Happy) na noite de 11/12/2026; a maioria dos links é a oferta
+// individual do Promobit, que leva à loja indicada. Preços mudam rápido
+// na loja — reconferir antes de divulgar como atuais. As 36 anteriores
+// foram reconferidas na mesma noite: nenhuma evidência clara de promoção
+// encerrada/link quebrado (Amazon bloqueia conferência direta), então
+// nenhuma foi removida; total esperado: 36 + 40 = 76 ofertas ativas.
+const NEW_40 = [
+  // Eletrônicos / games (12)
+  { title: 'Teclado Sem Fio Mecânico Gamer Husky Nomadic, RGB, Switch Gateron G Pro Brown, Bluetooth, ABNT2, Preto', store: 'KaBuM!', oldPriceCents: 44443, priceCents: 22800, coupon: '', url: 'https://www.promobit.com.br/oferta/teclado-sem-fio-mecanico-gamer-husky-nomadic-rgb-switch-gateron-g-pro-brown-bluetooth-abnt2-preto-3316962/', imageUrl: 'https://i.promobit.com.br/168/875363613017970367957823764856.png', active: true, featured: false },
+  { title: 'Mouse Gamer Fortrek Vickers New Edition RGB 8000 DPI 6 Botões Preto - 77246', store: 'KaBuM!', oldPriceCents: 9090, priceCents: 4751, coupon: '', url: 'https://www.promobit.com.br/oferta/mouse-gamer-fortrek-vickers-new-edition-rgb-8000-dpi-6-botoes-preto-77246-3316899/', imageUrl: 'https://i.promobit.com.br/168/970426970717970355937800267602.png', active: true, featured: false },
+  { title: 'Headset Gamer Havit H2038U RGB 7.1 Driver 50mm USB Branco', store: 'KaBuM!', oldPriceCents: 35293, priceCents: 11263, coupon: '', url: 'https://www.promobit.com.br/oferta/headset-gamer-havit-h2038u-rgb-71-driver-50mm-usb-branco-3316877/', imageUrl: 'https://i.promobit.com.br/168/743688487217970350759785316085.jpg', active: true, featured: false },
+  { title: 'Headset Gamer Razer BlackShark V2 X Drivers 50mm Microfone Cardioide Surround 7.1 3.5 mm Preto - RZ04-03240100', store: 'KaBuM!', oldPriceCents: 52631, priceCents: 24639, coupon: '', url: 'https://www.promobit.com.br/oferta/headset-gamer-razer-blackshark-v2-x-drivers-50mm-microfone-cardioide-surround-71-35-mm-preto-rz04-03240100-3316868/', imageUrl: 'https://i.promobit.com.br/168/491160152917970350694570365916.png', active: true, featured: false },
+  { title: 'Streaming Player Amazon Fire TV Stick 4K Wi-Fi 6 Dolby Vision HDR10+ Controle por Voz com Alexa Preto - B0GSGYB632', store: 'KaBuM!', oldPriceCents: 73322, priceCents: 34231, coupon: '', url: 'https://www.promobit.com.br/oferta/streaming-player-amazon-fire-tv-stick-4k-wi-fi-6-dolby-vision-hdr10-controle-por-voz-com-alexa-preto-b0gsgyb632-3316267/', imageUrl: 'https://i.promobit.com.br/168/874443240417970220452111955275.png', active: true, featured: false },
+  { title: 'Processador AMD Ryzen 7 5700X 3.4GHz (4.6GHz Max Turbo) Cache 36MB 8 Núcleos 16 Threads', store: 'KaBuM!', oldPriceCents: 234614, priceCents: 103900, coupon: '', url: 'https://www.promobit.com.br/oferta/processador-amd-ryzen-7-5700x-34ghz-46ghz-max-turbo-cache-36mb-8-nucleos-16-thr-3315689/', imageUrl: 'https://i.promobit.com.br/168/126235207917970139978733296599.jpg', active: true, featured: false },
+  { title: 'Microfone Gamer Fifine A6V Ampligame RGB, USB Condensador, com Suporte Tripé, PC PS4 PS5, Preto', store: 'KaBuM!', oldPriceCents: 28234, priceCents: 10200, coupon: '', url: 'https://www.promobit.com.br/oferta/microfone-gamer-fifine-a6v-ampligame-rgb-usb-condensador-com-suporte-tripe-pc-ps4-ps5-preto-3315882/', imageUrl: 'https://i.promobit.com.br/168/825015703317970203107516701051.png', active: true, featured: false },
+  { title: 'Roku Streaming Stick HD 2025 - Dispositivo de streaming para TV com controle', store: 'Amazon', oldPriceCents: 39990, priceCents: 18990, coupon: '', url: 'https://www.promobit.com.br/oferta/roku-streaming-stick-hd-2025-dispositivo-de-streaming-para-tv-hdfhd-com-controle-3316873/', imageUrl: 'https://i.promobit.com.br/168/545623581117970402934620885863.png', active: true, featured: false },
+  { title: 'Bundle Nintendo Switch + Super Mario Bros Wonder + 3 Meses de Assinatura Nintendo Switch Online', store: 'Amazon', oldPriceCents: 229900, priceCents: 159900, coupon: '', url: 'https://www.promobit.com.br/oferta/bundle-nintendo-switch-super-mario-bros-wonder-3-meses-de-assinatura-nintendo-switch-online-3317046/', imageUrl: 'https://i.promobit.com.br/168/829203629217970395501685066192.jpg', active: true, featured: true },
+  { title: 'Headset Sem Fio Logitech Zone 300 com Microfone Flip-to-mute e Cancelamento de Ruído, Bluetooth', store: 'Amazon', oldPriceCents: 47990, priceCents: 29990, coupon: '', url: 'https://www.promobit.com.br/oferta/headset-sem-fio-logitech-zone-300-com-microfone-flip-to-mute-com-cancelamento-de-ruido-conexao-bluetooth-bateria-recar-3317039/', imageUrl: 'https://i.promobit.com.br/168/356262913117970393161177971840.jpg', active: true, featured: false },
+  { title: 'Death Stranding Versão do Diretor - Playstation 5', store: 'Amazon', oldPriceCents: 18900, priceCents: 9800, coupon: '', url: 'https://www.promobit.com.br/oferta/death-stranding-versao-do-diretor-playstation-5-3317020/', imageUrl: 'https://i.promobit.com.br/168/475089918717970387173226788843.jpg', active: true, featured: false },
+  { title: 'Monitor Gamer AOC AGON G4S 25 polegadas 310Hz 0.3ms HDR10 IPS Base Ajustável 25G4SP', store: 'Amazon', oldPriceCents: 149900, priceCents: 105900, coupon: '', url: 'https://www.promobit.com.br/oferta/monitor-gamer-aoc-agon-g4s-25-310hz-03ms-hdr10-ips-base-ajustavel-25g4sp-3316969/', imageUrl: 'https://i.promobit.com.br/168/785875516617970370948343568101.jpg', active: true, featured: false },
+  // Perfume / beleza (6)
+  { title: 'Conjunto 1 Million Gold Masculino Perfume Eau de Parfum Intense 100ml + Shower Gel 100ml', store: 'Beleza na Web', oldPriceCents: 81890, priceCents: 44190, coupon: '', url: 'https://www.promobit.com.br/oferta/conjunto-1-million-gold-masculino-perfume-eau-de-parfum-intense-100ml-shower-gel-100ml-3308957/', imageUrl: 'https://i.promobit.com.br/168/352649847917968435918472055218.png', active: true, featured: false },
+  { title: 'Oil Reflections Light Óleo Capilar 100ml', store: 'Beleza na Web', oldPriceCents: 29590, priceCents: 11490, coupon: '', url: 'https://www.promobit.com.br/oferta/oil-reflections-light-oleo-capilar-100ml-3310995/', imageUrl: 'https://i.promobit.com.br/168/518402286417964837184233816813.png', active: true, featured: false },
+  { title: 'Fusion Máscara Reparadora Capilar 500ml', store: 'Beleza na Web', oldPriceCents: 42190, priceCents: 17990, coupon: '', url: 'https://www.promobit.com.br/oferta/fusion-mascara-reparadora-500ml-3310994/', imageUrl: 'https://i.promobit.com.br/168/878984786217969095464236719341.png', active: true, featured: false },
+  { title: 'Essentials Neutrals Paleta de Sombras 3g', store: 'Beleza na Web', oldPriceCents: 4590, priceCents: 1790, coupon: '', url: 'https://www.promobit.com.br/oferta/essentials-neutrals-paleta-de-sombras-3g-3311014/', imageUrl: 'https://i.promobit.com.br/168/261618073517969097248087771782.png', active: true, featured: false },
+  { title: 'Kit Malbec Cuidados (2 Produtos)', store: 'Beleza na Web', oldPriceCents: 8480, priceCents: 4990, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-malbec-cuidados-2-produtos-3310947/', imageUrl: 'https://i.promobit.com.br/168/903164158417969090596450519008.png', active: true, featured: false },
+  { title: 'Kit Cuide-se Bem Deleite Presente de Natal (4 Produtos)', store: 'Beleza na Web', oldPriceCents: 18460, priceCents: 13990, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-cuide-se-bem-deleite-presente-de-natal-4-produtos-3310940/', imageUrl: 'https://i.promobit.com.br/168/430725690717969089339369508333.png', active: true, featured: false },
+  // Cozinha / casa (6)
+  { title: 'Fritadeira Air Fryer Forno Oven 12L Mondial Vermelho Inox 2000W AFON12LRI', store: 'Magazine Luiza', oldPriceCents: 86990, priceCents: 38472, coupon: '', url: 'https://www.promobit.com.br/oferta/fritadeira-air-fryer-forno-oven-12l-mondial-vermelho-inox-2000w-afon12lri-3316965/', imageUrl: 'https://i.promobit.com.br/168/163249785517970369135839487804.png', active: true, featured: true },
+  { title: 'Purificador de Água Consul CPB34ASVNA Refrigeração Eletrônica Água Fria e Natural', store: 'Magazine Luiza', oldPriceCents: 59999, priceCents: 44486, coupon: '', url: 'https://www.promobit.com.br/oferta/purificador-de-agua-consul-cpb34asvna-refrigeracao-eletronica-agua-fria-e-natural-3316930/', imageUrl: 'https://i.promobit.com.br/168/213339280417970361371702356017.png', active: true, featured: false },
+  { title: 'Conjunto Sala de Jantar Mesa Tampo de Madeira 4 Cadeiras Talita Madesa', store: 'Magazine Luiza', oldPriceCents: 64999, priceCents: 41899, coupon: '', url: 'https://www.promobit.com.br/oferta/conjunto-sala-de-jantar-mesa-tampo-de-madeira-4-cadeiras-talita-madesa-3316939/', imageUrl: 'https://i.promobit.com.br/168/920772497817970363736000177081.png', active: true, featured: false },
+  { title: 'Guarda-Roupa Casal Harvard 3 Portas 2 Gavetas com Espelho 100% Mdf Off White Nogueira - Panorama Móveis', store: 'Magazine Luiza', oldPriceCents: 120898, priceCents: 87468, coupon: '', url: 'https://www.promobit.com.br/oferta/guarda-roupa-casal-harvard-3-portas-2-gavetas-com-espelho-100-mdf-off-whitenogueira-panorama-moveis-3316949/', imageUrl: 'https://i.promobit.com.br/168/329632162917970366149649659709.png', active: true, featured: false },
+  { title: 'Lavadora de Roupas Electrolux 9kg 10 Programas de Lavagem Branco Efficient Care LED09', store: 'Magazine Luiza', oldPriceCents: 165900, priceCents: 144287, coupon: '', url: 'https://www.promobit.com.br/oferta/lavadora-de-roupas-electrolux-9kg-10-programas-de-lavagem-branco-efficient-care-led09-3316947/', imageUrl: 'https://i.promobit.com.br/168/833730002517970365548884591795.png', active: true, featured: false },
+  { title: 'Freezer Horizontal Electrolux 400L Smart Bivolt (HI440T)', store: 'Magazine Luiza', oldPriceCents: 314990, priceCents: 279900, coupon: '', url: 'https://www.promobit.com.br/oferta/freezer-horizontal-electrolux-400l-smartbivolt-hi440t-3316931/', imageUrl: 'https://i.promobit.com.br/168/507487146017970361375773622207.png', active: true, featured: false },
+  // Pet / brinquedos / bebê / decoração (11)
+  { title: 'Ração para Cães Adultos Alpo, Carne Grelhada com Vegetais, 18kg', store: 'Amazon', oldPriceCents: 20999, priceCents: 14290, coupon: '', url: 'https://www.amazon.com.br/dp/B07ZSD3YZ7/ref=as_li_ss_tl', imageUrl: 'https://i.promobit.com.br/96/199240497317969324143536115389.jpg', active: true, featured: false },
+  { title: 'Areia Sanitária para Gato, Grãos Grossos, Alta Absorção e Controle de Odor, 4kg', store: 'Mercado Livre', oldPriceCents: 5999, priceCents: 2999, coupon: '', url: 'https://www.promobit.com.br/oferta/areia-sanitaria-para-gato-de-graos-grossos-com-alta-absorcao-e-controle-de-odor-4kg-3309701/', imageUrl: 'https://i.promobit.com.br/96/756870499017968595539335015582.png', active: true, featured: false },
+  { title: 'LEGO Capacete Ayrton Senna 43024', store: 'Amazon', oldPriceCents: 79999, priceCents: 49588, coupon: '', url: 'https://www.promobit.com.br/oferta/lego-capacete-ayrton-senna-43024-3301016/', imageUrl: 'https://i.promobit.com.br/168/272630022717966595947631760467.png', active: true, featured: false },
+  { title: 'Jogo de Tabuleiro Banco Imobiliário - Estrela', store: 'Ri Happy', oldPriceCents: 19999, priceCents: 9599, coupon: '', url: 'https://www.rihappy.com.br/jogo-de-tabuleiro-banco-imobiliario-estrela/p', imageUrl: 'https://imgs.pontofrio.com.br/1563365200/1xg.jpg', active: true, featured: false },
+  { title: 'Jogo de Tabuleiro Devir Catan', store: 'Amazon', oldPriceCents: 35400, priceCents: 28990, coupon: '', url: 'https://www.promobit.com.br/oferta/jogo-de-tabuleiro-devir-catan-3277233/', imageUrl: 'https://i.promobit.com.br/168/453388119017959819312983542145.jpg', active: true, featured: false },
+  { title: 'Fralda Pampers Premium Care Pants Calça Tam XG', store: 'Magazine Luiza', oldPriceCents: 15839, priceCents: 7999, coupon: '', url: 'https://www.promobit.com.br/oferta/fralda-pampers-premium-care-pants-calca-tam-xg-3273920/', imageUrl: 'https://i.promobit.com.br/168/270417542117958853407472497972.png', active: true, featured: false },
+  { title: 'Cadeira Auto Chicco Kaily de 0 a 13kg - Preto', store: 'Ri Happy', oldPriceCents: 199900, priceCents: 49991, coupon: '', url: 'https://www.rihappy.com.br/cadeira-auto-chicco-kaily-de-0-a-13kg-preto/p', imageUrl: 'https://rihappy.vteximg.com.br/arquivos/ids/3056120-880-880/Cadeira-Auto---Chicco---Kaily---De-0-a-13kg---Preto-1.jpg?v=637864929006400000', active: true, featured: false },
+  { title: 'Lenço Umedecido Babysec Pacote Econômico 192 Folhas', store: 'Amazon', oldPriceCents: 2909, priceCents: 1999, coupon: '', url: 'https://www.promobit.com.br/oferta/lenco-umedecido-babysec-pacote-economico-192-folhas-3276673/', imageUrl: 'https://i.promobit.com.br/168/614551569717959697555046875901.jpg', active: true, featured: false },
+  { title: 'Espelho Lopazzi Grande Corpo Inteiro Decorativo Polido Moderno 90x40cm Quarto Sala Banheiro', store: 'Mercado Livre', oldPriceCents: 19997, priceCents: 7999, coupon: '', url: 'https://www.promobit.com.br/oferta/espelho-lopazzi-grande-corpo-inteiro-decorativo-polido-moderno-90x40cm-quarto-sala-banheiro-3285558/', imageUrl: 'https://i.promobit.com.br/168/944712776017961580989296466875.jpg', active: true, featured: false },
+  { title: 'Kit 5 Quadros Decorativos Mdf Minimalista Boho Sala Hall', store: 'Mercado Livre', oldPriceCents: 3699, priceCents: 2621, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-5-quadros-decorativos-mdf-minimalista-boho-sala-hall-3221016/', imageUrl: 'https://i.promobit.com.br/168/989777191017948769284497559655.png', active: true, featured: false },
+  { title: 'Lustre Pendente Moderna Led Luminária Dourado Redondo Sala 127/220v', store: 'Mercado Livre', oldPriceCents: 16999, priceCents: 7819, coupon: '', url: 'https://www.promobit.com.br/oferta/lustre-pendente-moderna-ledluminaria-dourado-redondo-sala-127220v-dourado-3294862/', imageUrl: 'https://i.promobit.com.br/168/440921786217964086217247779114.png', active: true, featured: false },
+  // Roupas / esporte / outros (5)
+  { title: 'Tênis Fila Racer Comet 2', store: 'Centauro', oldPriceCents: 39999, priceCents: 17900, coupon: '', url: 'https://www.promobit.com.br/promocoes/loja/centauro/', imageUrl: 'https://imgcentauro-a.akamaihd.net/1024x1024/M17QZF06A1.jpg', active: true, featured: false },
+  { title: 'Camiseta Feminina Nike Manga Curta Sportswear Club', store: 'Centauro', oldPriceCents: 12999, priceCents: 5200, coupon: '', url: 'https://www.centauro.com.br/camiseta-feminina-nike-manga-curta-sportswear-club-979337.html', imageUrl: 'https://imgcentauro-a.akamaihd.net/1300x1300/97933762A2.jpg', active: true, featured: false },
+  { title: 'Tênis Masculino Nike Run Defy', store: 'Centauro', oldPriceCents: 34999, priceCents: 22999, coupon: '', url: 'https://www.centauro.com.br/tenis-nike-run-defy-masculino-995995.html', imageUrl: 'https://imgcentauro-a.akamaihd.net/1300x1300/9959953CA2.jpg', active: true, featured: false },
+  { title: 'Mala Oxer Same Is New 2 - 20L', store: 'Centauro', oldPriceCents: 19999, priceCents: 8359, coupon: '', url: 'https://www.centauro.com.br/mala-oxer-same-is-new-2-981243.html?cor=05', imageUrl: 'https://imgcentauro-a.akamaihd.net/1300x1300/98124305A6.jpg', active: true, featured: false },
+  { title: 'Mochila Puma Phase Backpack', store: 'Mercado Livre', oldPriceCents: 19999, priceCents: 11300, coupon: '', url: 'https://www.promobit.com.br/oferta/mochila-puma-phase-backpack-3299025/', imageUrl: 'https://catalog.livelo.com.br/GRM%2FPRD5326654%2FSKU6750697%2FLARGE%2F1629586207%2FMochila-Puma-Phase-Backpack-Unissex--Preto-nico-Preto.jpeg', active: true, featured: false },
+];
+
+// Títulos removidos nesta rodada (promoção encerrada/link quebrado com
+// evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
+// evidência clara de encerramento, então nada é desativado. Se um dia
+// houver títulos aqui, o seed desativa só esses títulos exatos, sem
+// apagar assinantes, planos ou outras ofertas.
+const REMOVED_TITLES: string[] = [];
+
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY]);
-  console.log('Seed aplicado: 3 planos + links de produção + 36 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40]);
+  console.log('Seed aplicado: 3 planos + links de produção + 76 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -117,12 +180,22 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of NEW_VARIETY) {
+  for (const d of [...NEW_VARIETY, ...NEW_40]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
     inserted += 1;
   }
-  console.log(`Seed aplicado: 3 planos + links de produção. Ofertas já existiam — nada duplicado; fotos preenchidas em ${updated} oferta(s); ofertas novas inseridas: ${inserted}.`);
+  // Desativa só os títulos exatos removidos (idempotente, sem apagar nada).
+  let deactivated = 0;
+  for (const title of REMOVED_TITLES) {
+    const rows = await db
+      .update(deals)
+      .set({ active: false })
+      .where(and(eq(deals.title, title), eq(deals.active, true)))
+      .returning({ id: deals.id });
+    deactivated += rows.length;
+  }
+  console.log(`Seed aplicado: 3 planos + links de produção. Ofertas já existiam — nada duplicado; fotos preenchidas em ${updated} oferta(s); ofertas novas inseridas: ${inserted}; ofertas removidas desativadas: ${deactivated}.`);
 }
 process.exit(0);
