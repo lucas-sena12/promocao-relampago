@@ -48,6 +48,33 @@ export default function App() {
   const [storeFilter, setStoreFilter] = useState('Todas');
   const [refreshBusy, setRefreshBusy] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '', whatsapp: '', planSlug: 'mensal' });
+  // PWA: botão "Instalar app" (evento beforeinstallprompt do Chrome/Android).
+  const [installPrompt, setInstallPrompt] = useState<any>(null);
+  const [showInstallHelp, setShowInstallHelp] = useState(false);
+  const [isInstalled, setIsInstalled] = useState(() =>
+    typeof window !== 'undefined' &&
+    (window.matchMedia?.('(display-mode: standalone)').matches || (navigator as any).standalone === true)
+  );
+  useEffect(() => {
+    const onBeforeInstall = (e: Event) => { e.preventDefault(); setInstallPrompt(e); };
+    const onInstalled = () => { setIsInstalled(true); setInstallPrompt(null); setShowInstallHelp(false); };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
+  async function onInstallApp() {
+    if (installPrompt) {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice.catch(() => null);
+      if (choice?.outcome === 'accepted') setIsInstalled(true);
+      setInstallPrompt(null);
+    } else {
+      setShowInstallHelp((v) => !v);
+    }
+  }
 
   // Área do Administrador — escondida: só aparece com ?admin=1 ou #admin na URL.
   const [showAdmin, setShowAdmin] = useState(() => {
@@ -428,7 +455,15 @@ export default function App() {
         <div className="hero-actions">
           <button type="button" className="btn" onClick={() => scrollToGate('criar')}>Criar conta</button>
           <button type="button" className="btn btn-outline" onClick={() => scrollToGate('entrar')}>Área do Assinante · Entrar</button>
+          {!isInstalled && (
+            <button type="button" className="btn btn-outline" onClick={onInstallApp}><Bolt /> Instalar app</button>
+          )}
         </div>
+        {showInstallHelp && !isInstalled && (
+          <p className="install-help" role="status">
+            Para instalar: no Chrome do Android, toque nos <strong>três pontos</strong> do navegador e depois em <strong>Instalar app</strong> (ou <strong>Adicionar à tela inicial</strong>). Vai ficar um ícone do Promoção Relâmpago na tela do celular, igual a um aplicativo.
+          </p>
+        )}
         <p className="hero-note">
           Novo por aqui? Use a <strong>Área do Assinante</strong> logo abaixo: toque em <strong>Criar conta</strong>, faça seu cadastro com nome, e-mail e senha, escolha o plano e pague pelo Mercado Pago. Depois que o administrador confirmar e ativar sua conta, você entra na Área do Assinante e vê as promoções lá dentro — elas não aparecem nesta página pública. Já tem conta? Toque em Entrar.
         </p>

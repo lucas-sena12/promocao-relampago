@@ -577,3 +577,15 @@ input:focus, select:focus { border-color: var(--accent); }
   border-radius: 999px;
 }
 .status-pill.active { background: var(--accent); color: var(--on-accent); }
+
+/* ---------- PWA: instalar como app ---------- */
+.install-help {
+  margin-top: 0.75rem;
+  border: 1px dashed var(--accent);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: var(--dim);
+  line-height: 1.6;
+  max-width: 36rem;
+}
+.install-help strong { color: var(--text); }
