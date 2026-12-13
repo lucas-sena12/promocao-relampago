@@ -156,6 +156,23 @@ const NEW_DAILY_DEC12 = [
   { title: 'iCLAMPER Energia 5 Tomadas Lcf Preto Filtro De Linha E Protetor Elétrico Dps Bivolt', store: 'Shopee', oldPriceCents: 7300, priceCents: 4900, coupon: 'resgate em https://promoby.me/twxirfuef3', url: 'https://www.promobit.com.br/oferta/iclamper-energia-5-tomadas-lcf-preto-filtro-de-linha-e-protetor-eletrico-dps-bivolt-3318708/', imageUrl: 'https://i.promobit.com.br/168/618588739417970798907513838297.jpg', active: true, featured: false },
 ];
 
+// Ofertas diárias 13/12/2026 — 8 novas de tudo, COM foto, verificadas nas
+// páginas de oferta do Promobit indicadas em cada url na manhã de
+// 13/12/2026 (Pantene, ducha, café e piscina postadas minutos antes;
+// perfume há 1 d; shorts há 3 d; fone há 4 d; Simparic com oferta
+// relacionada há 1 h a R$ 95,66 — preço da página linkada: R$ 92,46).
+// Total esperado: 84 + 8 = 92 ofertas ativas.
+const NEW_DAILY_DEC13 = [
+  { title: 'Pantene Pro-v Óleo Capilar Queratina Milagroso Finalizador Leave-in 95 Ml', store: 'Amazon', oldPriceCents: 3895, priceCents: 2470, coupon: '', url: 'https://www.promobit.com.br/oferta/pantene-pro-v-oleo-capilar-queratina-milagroso-finalizador-leave-in-95-ml-3322937/', imageUrl: 'https://i.promobit.com.br/168/983804720317971640653007379048.jpg', active: true, featured: false },
+  { title: 'Ducha Elétrica Tramontina 3 Temp 4400W 220V', store: 'Amazon', oldPriceCents: 7988, priceCents: 4300, coupon: '', url: 'https://www.promobit.com.br/oferta/ducha-eletrica-tramontina-3-temp-4400w-220v-3322932/', imageUrl: 'https://i.promobit.com.br/168/687319607117971638293850930437.jpg', active: true, featured: false },
+  { title: 'Café 3 Corações Moído Premium Estrada Real 500G', store: 'Amazon', oldPriceCents: 6157, priceCents: 2598, coupon: '', url: 'https://www.promobit.com.br/oferta/cafe-3-coracoes-moido-premium-estrada-real-500g-3322911/', imageUrl: 'https://i.promobit.com.br/168/114301704917971632935467695775.jpg', active: true, featured: false },
+  { title: 'Piscina Inflável Mor, 4.600 Litros', store: 'Amazon', oldPriceCents: 48915, priceCents: 22800, coupon: '', url: 'https://www.promobit.com.br/oferta/piscina-inflavel-mor-4600-litros-3322908/', imageUrl: 'https://i.promobit.com.br/168/600220131717971630473177829014.jpg', active: true, featured: true },
+  { title: 'Fone de Ouvido Bluetooth 5.3 Sem Fio Anker Soundcore P20i', store: 'Amazon', oldPriceCents: 24900, priceCents: 9600, coupon: '', url: 'https://www.promobit.com.br/oferta/fone-de-ouvido-bluetooth-53-sem-fio-anker-soundcore-p20i-3306677/', imageUrl: 'https://i.promobit.com.br/168/980073444217967780743897683585.jpg', active: true, featured: false },
+  { title: 'Perfume Árabe Lattafa Fakhar Black EDP 100ml', store: 'Amazon', oldPriceCents: 34999, priceCents: 16800, coupon: '', url: 'https://www.promobit.com.br/oferta/perfume-lattafa-fakhar-black-masculino-edp-100ml/', imageUrl: 'https://i.promobit.com.br/168/562171700117970470753036865143.jpg', active: true, featured: false },
+  { title: 'Shorts Nike Club Flow', store: 'Centauro', oldPriceCents: 29999, priceCents: 14900, coupon: '', url: 'https://www.promobit.com.br/oferta/shorts-nike-club-flow-3313095/', imageUrl: 'https://i.promobit.com.br/168/180049032417969465283818420790.png', active: true, featured: false },
+  { title: 'Zoetis Simparic 10mg Para Cães De 2,6 A 5kg Com 3 Comprimidos', store: 'Amazon', oldPriceCents: 21599, priceCents: 9246, coupon: '', url: 'https://www.promobit.com.br/oferta/zoetis-simparic-10mg-para-caes-de-2-6-a-5kg-com-3-comprimidos-3141116/', imageUrl: 'https://i.promobit.com.br/168/169954711417929338101372410639.jpg', active: true, featured: false },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -165,13 +182,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12]);
-  console.log('Seed aplicado: 3 planos + links de produção + 84 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13]);
+  console.log('Seed aplicado: 3 planos + links de produção + 92 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -194,7 +211,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
