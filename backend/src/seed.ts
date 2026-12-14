@@ -173,6 +173,20 @@ const NEW_DAILY_DEC13 = [
   { title: 'Zoetis Simparic 10mg Para Cães De 2,6 A 5kg Com 3 Comprimidos', store: 'Amazon', oldPriceCents: 21599, priceCents: 9246, coupon: '', url: 'https://www.promobit.com.br/oferta/zoetis-simparic-10mg-para-caes-de-2-6-a-5kg-com-3-comprimidos-3141116/', imageUrl: 'https://i.promobit.com.br/168/169954711417929338101372410639.jpg', active: true, featured: false },
 ];
 
+// Ofertas diárias 14/12/2026 — 8 novas de tudo, COM foto, verificadas nas
+// páginas de oferta do Promobit indicadas em cada url na manhã de
+// 14/12/2026 (postadas minutos antes). Total esperado: 92 + 8 = 100.
+const NEW_DAILY_DEC14 = [
+  { title: 'Perfume Burberry Goddess EDP 50ml Feminino', store: 'Mercado Livre', oldPriceCents: 80885, priceCents: 46800, coupon: '', url: 'https://www.promobit.com.br/oferta/perfume-burberry-goddess-edp-50ml-feminino-3324933/', imageUrl: 'https://i.promobit.com.br/168/162490663717972525138767558499.png', active: true, featured: false },
+  { title: 'Mario Kart 8 Deluxe - Nintendo Switch', store: 'Amazon', oldPriceCents: 34900, priceCents: 28900, coupon: '', url: 'https://www.promobit.com.br/oferta/mario-kart-8-deluxe-nintendo-switch-3324931/', imageUrl: 'https://i.promobit.com.br/168/880913649217972525142633465350.jpg', active: true, featured: false },
+  { title: 'Fralda-Calça MamyPoko Superproteção XG 24 Unidades', store: 'Amazon', oldPriceCents: 4290, priceCents: 2601, coupon: '', url: 'https://www.promobit.com.br/oferta/fralda-calca-mamypoko-superprotecao-xg-24-unidades-3324913/', imageUrl: 'https://i.promobit.com.br/168/685326833117972522659955101964.jpg', active: true, featured: false },
+  { title: 'KitKat Creme Chocolate com Pedaços Crocantes 330g', store: 'Amazon', oldPriceCents: 2799, priceCents: 1874, coupon: '', url: 'https://www.promobit.com.br/oferta/kitkat-creme-chocolate-pedacos-crocantes-330g-3324893/', imageUrl: 'https://i.promobit.com.br/168/152961454617972519756802179339.jpg', active: true, featured: false },
+  { title: 'Kit Camisa Bahia I e II 2526 Torcedor Puma Masculina', store: 'Netshoes', oldPriceCents: 65998, priceCents: 17099, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-camisa-bahia-i-e-ii-2526-torcedor-puma-masculina-3324887/', imageUrl: 'https://i.promobit.com.br/168/667720261117972518956238065214.png', active: true, featured: true },
+  { title: 'Micro-ondas Electrolux Prata 23L Efficient 127V', store: 'Mercado Livre', oldPriceCents: 69900, priceCents: 49300, coupon: '', url: 'https://www.promobit.com.br/oferta/micro-ondas-electrolux-prata-23l-efficient-127v-3324871/', imageUrl: 'https://i.promobit.com.br/168/320799355817972517241535303437.png', active: true, featured: false },
+  { title: 'Tablet Lenovo Idea Tab 11 Polegadas 90Hz Octa-core 4GB RAM 128GB Wi-Fi 5 Android 15 Caneta e Capa', store: 'Amazon', oldPriceCents: 179900, priceCents: 159900, coupon: '', url: 'https://www.promobit.com.br/oferta/tablet-lenovo-idea-tab-11-128gb-8gb-wi-fi-caneta-3324914/', imageUrl: 'https://i.promobit.com.br/168/726573342017972522685071074855.jpg', active: true, featured: false },
+  { title: 'Buba Chocalho Com Mordedor Coelhinho', store: 'Amazon', oldPriceCents: 3090, priceCents: 2000, coupon: '', url: 'https://www.promobit.com.br/oferta/buba-chocalho-girafinha-3324890/', imageUrl: 'https://i.promobit.com.br/168/515480773017972518944356643925.jpg', active: true, featured: false },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -182,13 +196,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13]);
-  console.log('Seed aplicado: 3 planos + links de produção + 92 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14]);
+  console.log('Seed aplicado: 3 planos + links de produção + 100 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -211,7 +225,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
