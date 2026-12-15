@@ -187,6 +187,20 @@ const NEW_DAILY_DEC14 = [
   { title: 'Buba Chocalho Com Mordedor Coelhinho', store: 'Amazon', oldPriceCents: 3090, priceCents: 2000, coupon: '', url: 'https://www.promobit.com.br/oferta/buba-chocalho-girafinha-3324890/', imageUrl: 'https://i.promobit.com.br/168/515480773017972518944356643925.jpg', active: true, featured: false },
 ];
 
+// Ofertas diárias 15/12/2026 — 8 novas de tudo, COM foto, verificadas nas
+// páginas de oferta do Promobit indicadas em cada url na manhã de
+// 15/12/2026. Total esperado: 100 + 8 = 108 ofertas ativas.
+const NEW_DAILY_DEC15 = [
+  { title: 'Mouse Gamer Sem Fio Havit Houyi M4 Pro X Sensor Paw3311 22000 Dpi Com Dock De Carregamento Branco', store: 'KaBuM!', oldPriceCents: 33332, priceCents: 8900, coupon: 'PERI10', url: 'https://www.promobit.com.br/oferta/mouse-gamer-sem-fio-havit-houyi-m4-pro-x-sensor-paw3311-22000-dpi-com-dock-de-carregamento-branco-3328184/', imageUrl: 'https://i.promobit.com.br/168/420605066817973375269270887728.png', active: true, featured: false },
+  { title: 'Perfume Ralph Lauren Polo Blue EDT 125ml', store: 'Mercado Livre', oldPriceCents: 82900, priceCents: 43900, coupon: 'BOASFESTAS', url: 'https://www.promobit.com.br/oferta/perfume-ralph-lauren-polo-blue-edt-125ml-3328176/', imageUrl: 'https://i.promobit.com.br/168/244786652517973374631553487617.png', active: true, featured: false },
+  { title: 'Wolff - Xícara De Chá De Porcelana Dubai Preto E Dourado 200ml', store: 'Amazon', oldPriceCents: 13540, priceCents: 6330, coupon: '', url: 'https://www.promobit.com.br/oferta/wolff-xicara-de-cha-de-porcelana-dubai-preto-e-dourado-200ml-3327921/', imageUrl: 'https://i.promobit.com.br/168/645737179017973325359870690359.jpg', active: true, featured: false },
+  { title: 'Tênis Nike P-6000 Masculino', store: 'Nike', oldPriceCents: 89999, priceCents: 46548, coupon: 'PRIMEIRACOMPRA', url: 'https://www.promobit.com.br/oferta/tenis-nike-p-6000-masculino-3324919/', imageUrl: 'https://i.promobit.com.br/168/647806788317972523129080741705.jpg', active: true, featured: true },
+  { title: 'Scalibor Coleira Antiparasitaria Caes Porte Medio 19g 48cm', store: 'Amazon', oldPriceCents: 11950, priceCents: 4389, coupon: '', url: 'https://www.promobit.com.br/oferta/scalibor-coleira-antiparasitaria-caes-porte-medio-19g-48cm-3327562/', imageUrl: 'https://i.promobit.com.br/168/661069487817972975529694976440.jpg', active: true, featured: false },
+  { title: 'LEGO Super Mario Game Boy 72046 (421 Peças)', store: 'Amazon', oldPriceCents: 55999, priceCents: 33248, coupon: '', url: 'https://www.promobit.com.br/oferta/lego-super-mario-game-boy-72046-421-pecas-3327963/', imageUrl: 'https://i.promobit.com.br/168/635361236417973336192531783802.jpg', active: true, featured: false },
+  { title: 'Oreo Biscoito Recheado Mini Original Display Com 10 Unidades De 35G', store: 'Amazon', oldPriceCents: 3690, priceCents: 2159, coupon: '', url: 'https://www.promobit.com.br/oferta/oreo-biscoito-recheado-mini-original-display-com-10-unidades-de-35g-3328235/', imageUrl: 'https://i.promobit.com.br/168/590736148917973382391304109475.jpg', active: true, featured: false },
+  { title: 'Azeite De Oliva Gallo 400ml, 400ml', store: 'Magazine Luiza', oldPriceCents: 3899, priceCents: 2050, coupon: '', url: 'https://www.promobit.com.br/oferta/azeite-de-oliva-gallo-400ml-400ml-3326520/', imageUrl: 'https://i.promobit.com.br/168/710884425617972756018904730516.png', active: true, featured: false },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -196,13 +210,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14]);
-  console.log('Seed aplicado: 3 planos + links de produção + 100 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15]);
+  console.log('Seed aplicado: 3 planos + links de produção + 108 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -225,7 +239,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
