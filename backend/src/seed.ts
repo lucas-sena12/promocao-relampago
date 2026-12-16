@@ -201,6 +201,20 @@ const NEW_DAILY_DEC15 = [
   { title: 'Azeite De Oliva Gallo 400ml, 400ml', store: 'Magazine Luiza', oldPriceCents: 3899, priceCents: 2050, coupon: '', url: 'https://www.promobit.com.br/oferta/azeite-de-oliva-gallo-400ml-400ml-3326520/', imageUrl: 'https://i.promobit.com.br/168/710884425617972756018904730516.png', active: true, featured: false },
 ];
 
+// Ofertas diárias 16/12/2026 — 8 novas de tudo, COM foto, verificadas nas
+// páginas de oferta do Promobit indicadas em cada url na manhã de
+// 16/12/2026 (postadas minutos antes). Total esperado: 108 + 8 = 116.
+const NEW_DAILY_DEC16 = [
+  { title: 'Kit 21 Potes Plásticos Com Tampa Tamanhos Variados Livre Bpa', store: 'Mercado Livre', oldPriceCents: 6500, priceCents: 3429, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-21-potes-plasticos-com-tampa-tamanhos-variados-livre-bpa-3331552/', imageUrl: 'https://i.promobit.com.br/168/903049434017974252334271533712.png', active: true, featured: false },
+  { title: 'Camiseta do Flamengo Masculina Braziline Wit', store: 'Centauro', oldPriceCents: 9490, priceCents: 6490, coupon: '', url: 'https://www.promobit.com.br/oferta/camiseta-do-flamengo-masculina-braziline-wit-3331546/', imageUrl: 'https://i.promobit.com.br/168/625778859217974251125775841483.png', active: true, featured: false },
+  { title: 'Perfume Tommy Girl New York Tommy Hilfiger Feminino Eau de Toilette 30ml', store: 'Amazon', oldPriceCents: 15394, priceCents: 13892, coupon: '', url: 'https://www.promobit.com.br/oferta/perfume-tommy-girl-new-york-tommy-hilfiger-feminino-eau-de-toilette-30ml-3331545/', imageUrl: 'https://i.promobit.com.br/168/253400837917974250649121315867.jpg', active: true, featured: false },
+  { title: 'Tenis New Balance Fuelcell Rebel V5', store: 'Mercado Livre', oldPriceCents: 109990, priceCents: 64200, coupon: 'M26ELI', url: 'https://www.promobit.com.br/oferta/tenis-new-balance-fuelcell-rebel-v5-3331538/', imageUrl: 'https://i.promobit.com.br/168/679343288117974249389000781076.png', active: true, featured: true },
+  { title: 'Monitor Gamer Samsung Com Tela De 27 165hz E Resolução Qhd+', store: 'Mercado Livre', oldPriceCents: 199900, priceCents: 89700, coupon: 'M26ELI', url: 'https://www.promobit.com.br/oferta/monitor-gamer-samsung-com-tela-de-27-165hz-e-resolucao-qhd-3331523/', imageUrl: 'https://i.promobit.com.br/168/666025403417974247099077175725.png', active: true, featured: true },
+  { title: 'Boneco Potato Head Mr Clássico Playskool', store: 'Amazon', oldPriceCents: 6999, priceCents: 4049, coupon: '', url: 'https://www.promobit.com.br/oferta/boneco-potato-head-mr-classico-playskool-3331478/', imageUrl: 'https://i.promobit.com.br/168/482012997417974249515897329874.png', active: true, featured: false },
+  { title: 'Jogo Metroid Prime 4 Beyond Switch Fisico', store: 'Mercado Livre', oldPriceCents: 37971, priceCents: 17744, coupon: 'JMELIL18', url: 'https://www.promobit.com.br/oferta/jogo-metroid-prime-4-beyond-switch-fisico-3331482/', imageUrl: 'https://i.promobit.com.br/168/715707566717974242869147470938.png', active: true, featured: false },
+  { title: 'Tira Manchas Em Pó Vanish Oxi Action Pink Refil 1kg Para Roupas Coloridas', store: 'Amazon', oldPriceCents: 7945, priceCents: 3490, coupon: '', url: 'https://www.promobit.com.br/oferta/tira-manchas-em-po-vanish-oxi-action-pink-refil-1kg-para-roupas-coloridas-sem-cloro-com-percarbonato-remove-manchas-dificeis-preserva-as-cores-e-3331451/', imageUrl: 'https://i.promobit.com.br/168/785309267317974240416389657043.jpg', active: true, featured: false },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -210,13 +224,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15]);
-  console.log('Seed aplicado: 3 planos + links de produção + 108 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16]);
+  console.log('Seed aplicado: 3 planos + links de produção + 116 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -239,7 +253,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
