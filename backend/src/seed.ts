@@ -215,6 +215,20 @@ const NEW_DAILY_DEC16 = [
   { title: 'Tira Manchas Em Pó Vanish Oxi Action Pink Refil 1kg Para Roupas Coloridas', store: 'Amazon', oldPriceCents: 7945, priceCents: 3490, coupon: '', url: 'https://www.promobit.com.br/oferta/tira-manchas-em-po-vanish-oxi-action-pink-refil-1kg-para-roupas-coloridas-sem-cloro-com-percarbonato-remove-manchas-dificeis-preserva-as-cores-e-3331451/', imageUrl: 'https://i.promobit.com.br/168/785309267317974240416389657043.jpg', active: true, featured: false },
 ];
 
+// Ofertas diárias 17/12/2026 — 8 novas de tudo, COM foto, verificadas nas
+// páginas de oferta do Promobit indicadas em cada url na manhã de
+// 17/12/2026 (postadas minutos/horas antes). Total esperado: 116 + 8 = 124.
+const NEW_DAILY_DEC17 = [
+  { title: 'Kit Presente Malbec O Boticario 3 Itens', store: 'Mercado Livre', oldPriceCents: 29670, priceCents: 20400, coupon: 'KITSDEPRESENTE', url: 'https://www.promobit.com.br/oferta/kit-o-boticario-malbec-desodorante-colonia-100ml-body-spray-100ml-3335006/', imageUrl: 'https://i.promobit.com.br/168/450109869117975110181760100.jpg', active: true, featured: false },
+  { title: 'Jogo Dragon Ball Fighter Z Ps4 Midia Fisica', store: 'Mercado Livre', oldPriceCents: 15186, priceCents: 8999, coupon: 'MELI12', url: 'https://www.promobit.com.br/oferta/jogo-dragon-ball-fighter-z-ps4-midia-fisica-3334973/', imageUrl: 'https://i.promobit.com.br/168/450109865417975109815395599198.png', active: true, featured: false },
+  { title: 'Fralda Huggies Proteção Máxima Tamanho G 160un', store: 'Amazon', oldPriceCents: 22990, priceCents: 10500, coupon: '', url: 'https://www.promobit.com.br/oferta/fralda-huggies-protecao-maxima-tamanho-g-160un-3334977/', imageUrl: 'https://i.promobit.com.br/168/789845070417975109823914374478.jpg', active: true, featured: false },
+  { title: 'Smart TV LG 65" PRO UHD 4K AI', store: 'Mercado Livre', oldPriceCents: 629900, priceCents: 359900, coupon: 'TECHMELIMAIS', url: 'https://www.promobit.com.br/oferta/smart-tv-lg-65-pro-uhd-4k-65ut8050-processador-8-ai-3334941/', imageUrl: 'https://i.promobit.com.br/168/795842780117975106268986972216.png', active: true, featured: true },
+  { title: 'Tenis Tide Osklen Masculino', store: 'Amazon', oldPriceCents: 39700, priceCents: 14114, coupon: 'MODAPRIME20', url: 'https://www.promobit.com.br/oferta/tenis-tide-osklen-3334595/', imageUrl: 'https://i.promobit.com.br/168/667845190517975054126616521863.png', active: true, featured: false },
+  { title: 'Geladeira Consul Frost Free 333 Litros Duplex Inox CRM40MK', store: 'Mercado Livre', oldPriceCents: 316113, priceCents: 212900, coupon: 'TECHMELIMAIS', url: 'https://www.promobit.com.br/oferta/geladeira-consul-frost-free-duplex-333l-branca-crm39ab-3334953/', imageUrl: 'https://i.promobit.com.br/168/955900559717975108051671120795.png', active: true, featured: false },
+  { title: 'Moto Elétrica Infantil 6V Dobrável Som Luz - Brinquedo Branco', store: 'Mercado Livre', oldPriceCents: 129000, priceCents: 47591, coupon: 'MELI12', url: 'https://www.promobit.com.br/oferta/moto-eletrica-infantil-6v-dobravel-som-luz-3334983/', imageUrl: 'https://i.promobit.com.br/168/281749010717975111045223606572.png', active: true, featured: false },
+  { title: 'Cápsulas Compatíveis Nespresso Nescafé Brazil', store: 'Amazon', oldPriceCents: 2339, priceCents: 1199, coupon: '', url: 'https://www.promobit.com.br/oferta/capsulas-nescafe-dolce-gusto-chococino-3334992/', imageUrl: 'https://i.promobit.com.br/168/152132487517975112256843881197.jpg', active: true, featured: false },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -224,13 +238,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16]);
-  console.log('Seed aplicado: 3 planos + links de produção + 116 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17]);
+  console.log('Seed aplicado: 3 planos + links de produção + 124 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -253,7 +267,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
