@@ -229,6 +229,20 @@ const NEW_DAILY_DEC17 = [
   { title: 'Cápsulas Compatíveis Nespresso Nescafé Brazil', store: 'Amazon', oldPriceCents: 2339, priceCents: 1199, coupon: '', url: 'https://www.promobit.com.br/oferta/capsulas-nescafe-dolce-gusto-chococino-3334992/', imageUrl: 'https://i.promobit.com.br/168/152132487517975112256843881197.jpg', active: true, featured: false },
 ];
 
+// Ofertas diárias 18/12/2026 — 8 novas de tudo, COM foto, verificadas nas
+// páginas de oferta do Promobit indicadas em cada url na manhã de
+// 18/12/2026 (postadas minutos/horas antes). Total esperado: 124 + 8 = 132.
+const NEW_DAILY_DEC18 = [
+  { title: 'Samsung Galaxy S24 256GB - Preto, 8GB RAM', store: 'Mercado Livre', oldPriceCents: 499900, priceCents: 383900, coupon: '', url: 'https://www.promobit.com.br/oferta/samsung-galaxy-s24-256gb-preto-8gb-ram-3338306/', imageUrl: 'https://i.promobit.com.br/168/597665514217975978079545149502.png', active: true, featured: true },
+  { title: 'Kit Giorgio Armani Limited Edition Perfume EDT 100ml + Shower Gel 75ml', store: 'Mercado Livre', oldPriceCents: 101900, priceCents: 46300, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-giorgio-armani-limited-edition-perfume-edt-100ml-shower-gel-75ml-3338304/', imageUrl: 'https://i.promobit.com.br/168/441460444117975977375582973276.png', active: true, featured: false },
+  { title: 'Panela de Arroz Elétrica 5 Xícaras Função Manter Aquecido 400W PA-100 - Kian', store: 'Shopee', oldPriceCents: 17896, priceCents: 9112, coupon: '', url: 'https://www.promobit.com.br/oferta/panela-de-arroz-eletrica-5-xicaras-funcao-manter-aquecido-400w-pa-100-kian-3338281/', imageUrl: 'https://i.promobit.com.br/168/131123634317975974417621142765.jpg', active: true, featured: false },
+  { title: 'Tênis Casual Feminino Karmen Bdp Puma', store: 'Mercado Livre', oldPriceCents: 49999, priceCents: 16800, coupon: 'DESCONTAÇO', url: 'https://www.promobit.com.br/oferta/tenis-casual-feminino-karmen-bdp-puma-3338286/', imageUrl: 'https://i.promobit.com.br/168/784564204717975977506809458164.png', active: true, featured: false },
+  { title: 'Shampoo Sono Tranquilo Baruel Baby 400ml', store: 'Amazon', oldPriceCents: 1839, priceCents: 1124, coupon: '', url: 'https://www.promobit.com.br/oferta/shampoo-sono-tranquilo-baruel-baby-400ml-3338308/', imageUrl: 'https://i.promobit.com.br/168/667416112117975978037768356270.jpg', active: true, featured: false },
+  { title: 'Amaciante de Roupa Concentrado Downy Frescor da Primavera, 3l', store: 'Amazon', oldPriceCents: 7182, priceCents: 3400, coupon: 'TAVALENDO20', url: 'https://www.promobit.com.br/oferta/amaciante-de-roupa-concentrado-downy-frescor-da-primavera-3l-3338324/', imageUrl: 'https://i.promobit.com.br/168/230811261517975980389870441386.jpg', active: true, featured: false },
+  { title: 'Kit 4 Beyblade Metal Led + Lançador + Arena Promoção Tornado Brinquedo Lança Blay Blade Luz', store: 'Shopee', oldPriceCents: 4519, priceCents: 3299, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-4-beyblade-metal-led-lancador-arena-promocao-tornado-brinquedo-lanca-blay-blade-luz-3338087/', imageUrl: 'https://i.promobit.com.br/168/804453691217975953981466826995.jpg', active: true, featured: false },
+  { title: 'Chocolate M&M\'S Amendoim 132g', store: 'Amazon', oldPriceCents: 1599, priceCents: 1099, coupon: '', url: 'https://www.promobit.com.br/oferta/chocolate-mms-amendoim-132g-3338105/', imageUrl: 'https://i.promobit.com.br/168/641191533117975955802586174422.jpg', active: true, featured: false },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -238,13 +252,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17]);
-  console.log('Seed aplicado: 3 planos + links de produção + 124 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18]);
+  console.log('Seed aplicado: 3 planos + links de produção + 132 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -267,7 +281,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
