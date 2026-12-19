@@ -243,6 +243,20 @@ const NEW_DAILY_DEC18 = [
   { title: 'Chocolate M&M\'S Amendoim 132g', store: 'Amazon', oldPriceCents: 1599, priceCents: 1099, coupon: '', url: 'https://www.promobit.com.br/oferta/chocolate-mms-amendoim-132g-3338105/', imageUrl: 'https://i.promobit.com.br/168/641191533117975955802586174422.jpg', active: true, featured: false },
 ];
 
+// Ofertas diárias 19/12/2026 — 8 novas de tudo, COM foto, verificadas nas
+// páginas de oferta do Promobit indicadas em cada url na manhã de
+// 19/12/2026 (postadas minutos/horas antes). Total esperado: 132 + 8 = 140.
+const NEW_DAILY_DEC19 = [
+  { title: 'Controlador com fio Advantage - Interruptor de controle com fio 2 cores preto', store: 'Mercado Livre', oldPriceCents: 24900, priceCents: 11900, coupon: 'DHIEBAK', url: 'https://www.promobit.com.br/oferta/controlador-com-fio-advantage-interruptor-de-controle-com-fio-2-cores-preto-3341229/', imageUrl: 'https://i.promobit.com.br/168/667334449317976843717584727448.png', active: true, featured: true },
+  { title: 'O Boticario Nativa Spa Jasmim Sambac Kit 2 Itens', store: 'Mercado Livre', oldPriceCents: 19980, priceCents: 13900, coupon: 'DHIEBAK', url: 'https://www.promobit.com.br/oferta/kit-o-boticario-nativa-spa-quinoa-creme-hidratante-corporal-3341223/', imageUrl: 'https://i.promobit.com.br/168/225639264517976843235831937251.png', active: true, featured: false },
+  { title: 'Kit Chimarrão Cuia Mate Porongo Gaúcha + Bomba Tradicional Ouro Velho', store: 'Mercado Livre', oldPriceCents: 10900, priceCents: 6839, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-chimarrao-cuia-inox-termica-parede-dupla-bomba-inox-3341206/', imageUrl: 'https://i.promobit.com.br/168/279155194517976838549257526938.png', active: true, featured: false },
+  { title: 'Tênis de Treino Masculino Under Armour Commit TR 5', store: 'Centauro', oldPriceCents: 59999, priceCents: 34199, coupon: '', url: 'https://www.promobit.com.br/oferta/tenis-under-armour-commit-tr5-3341228/', imageUrl: 'https://i.promobit.com.br/168/198081699517976843717890816978.png', active: true, featured: false },
+  { title: 'Thunderease Recarga De Difusor De Feromônio Calmante Para Cães', store: 'Amazon', oldPriceCents: 55857, priceCents: 17993, coupon: '', url: 'https://www.promobit.com.br/oferta/thunderease-difusor-de-feromonio-calmante-para-caes-kit-3341073/', imageUrl: 'https://i.promobit.com.br/168/912971913917976811375436688246.jpg', active: true, featured: false },
+  { title: 'Sunny, Squishmallows, Pelúcia Tito Tucano - 30cm', store: 'Amazon', oldPriceCents: 16999, priceCents: 6404, coupon: '', url: 'https://www.promobit.com.br/oferta/pelucia-squishmallows-sunny-a-abelha-original-tamanho-3341044/', imageUrl: 'https://i.promobit.com.br/168/611453920117976804972573241902.jpg', active: true, featured: false },
+  { title: 'Coffee Mais Café Super Especial ARARA em Grãos 100% Arábica Torra Média 250g', store: 'Amazon', oldPriceCents: 2890, priceCents: 2241, coupon: '', url: 'https://www.promobit.com.br/oferta/coffee-mais-cafe-especial-super-blend-250g-grao-3341231/', imageUrl: 'https://i.promobit.com.br/168/396538391217976844352821366753.jpg', active: true, featured: false },
+  { title: 'Bicicleta Aro 29 KGT Shift Aço Carbono Freios a Disco Suspensão 21 Marchas', store: 'Netshoes', oldPriceCents: 99800, priceCents: 63640, coupon: 'GANHE30', url: 'https://www.promobit.com.br/oferta/bicicleta-urbana-cross-foxbike-1-velocidade-feminina-3341217/', imageUrl: 'https://i.promobit.com.br/168/933625644717976841999996463597.jpg', active: true, featured: true },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -252,13 +266,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18]);
-  console.log('Seed aplicado: 3 planos + links de produção + 132 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19]);
+  console.log('Seed aplicado: 3 planos + links de produção + 140 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -281,7 +295,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
