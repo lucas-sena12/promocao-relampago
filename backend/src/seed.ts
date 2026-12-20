@@ -256,6 +256,17 @@ const NEW_DAILY_DEC19 = [
   { title: 'Coffee Mais Café Super Especial ARARA em Grãos 100% Arábica Torra Média 250g', store: 'Amazon', oldPriceCents: 2890, priceCents: 2241, coupon: '', url: 'https://www.promobit.com.br/oferta/coffee-mais-cafe-especial-super-blend-250g-grao-3341231/', imageUrl: 'https://i.promobit.com.br/168/396538391217976844352821366753.jpg', active: true, featured: false },
   { title: 'Bicicleta Aro 29 KGT Shift Aço Carbono Freios a Disco Suspensão 21 Marchas', store: 'Netshoes', oldPriceCents: 99800, priceCents: 63640, coupon: 'GANHE30', url: 'https://www.promobit.com.br/oferta/bicicleta-urbana-cross-foxbike-1-velocidade-feminina-3341217/', imageUrl: 'https://i.promobit.com.br/168/933625644717976841999996463597.jpg', active: true, featured: true },
 ];
+const NEW_DAILY_DEC20 = [
+  { title: 'Resident Evil 2 Remake PS5', store: 'Amazon', oldPriceCents: 14990, priceCents: 11990, coupon: '', url: 'https://www.promobit.com.br/oferta/resident-evil-2-remake-ps5-3343112/', imageUrl: 'https://i.promobit.com.br/168/370579033117977699563351507346.jpg', active: true, featured: true },
+  { title: 'Lata Mini Personalizada Bee Deo Cologne, Ciclo, 100 Ml | Praticidade No Dia A Dia – 100ml', store: 'Amazon', oldPriceCents: 6990, priceCents: 5382, coupon: '', url: 'https://www.promobit.com.br/oferta/lata-mini-personalizada-bee-deo-cologne-ciclo-100-ml-praticidade-no-dia-a-dia-100ml-3342992/', imageUrl: 'https://i.promobit.com.br/168/627750044417977666331840661527.jpg', active: true, featured: false },
+  { title: 'Forno e Fryer Oster Oven Fryer 13l, Tela Touch, 9 Funções', store: 'Mercado Livre', oldPriceCents: 49900, priceCents: 42210, coupon: '', url: 'https://www.promobit.com.br/oferta/forno-e-fryer-oster-oven-fryer-42l-3343131/', imageUrl: 'https://i.promobit.com.br/168/467709996917977704328667078501.png', active: true, featured: false },
+  { title: 'Aspirador Vertical 2 em 1 220v Gaabor', store: 'Amazon', oldPriceCents: 31900, priceCents: 9900, coupon: '', url: 'https://www.promobit.com.br/oferta/aspirador-de-po-ultra-rapido-2000w-110v-3343096/', imageUrl: 'https://i.promobit.com.br/168/941013407417977691542302175058.jpg', active: true, featured: true },
+  { title: 'Tênis Everlast Trace Masculino Diversas Cores', store: 'Mercado Livre', oldPriceCents: 15999, priceCents: 12949, coupon: '', url: 'https://www.promobit.com.br/oferta/tenis-everlast-evolution-masculino-3343099/', imageUrl: 'https://i.promobit.com.br/168/809482190517977693942068619621.png', active: true, featured: false },
+  { title: 'Cadeira Dobrável Camping Pesca Praia Preta 120kg com Porta Copos e Bolsa Ômega', store: 'Magazine Luiza', oldPriceCents: 13721, priceCents: 6068, coupon: 'IGLU20FF', url: 'https://www.promobit.com.br/oferta/cadeira-dobravel-camping-pesca-praia-preta-120kg-com-porta-copos-e-bolsa-omega-3343134/', imageUrl: 'https://i.promobit.com.br/168/491825532317977706523918511827.png', active: true, featured: false },
+  { title: 'Focinheira Para Cães Pitbull Preto', store: 'Mercado Livre', oldPriceCents: 9900, priceCents: 3839, coupon: '', url: 'https://www.promobit.com.br/oferta/focinheira-para-cachorro-pequeno-porte-pug-bulldog-frances-3343116/', imageUrl: 'https://i.promobit.com.br/168/192705197117977701436307095962.png', active: true, featured: false },
+  { title: 'Blocos Magnéticos de Construção Brinquedo Educativo', store: 'Mercado Livre', oldPriceCents: 17800, priceCents: 8399, coupon: '', url: 'https://www.promobit.com.br/oferta/blocos-magneticos-criativos-para-criancas-3343115/', imageUrl: 'https://i.promobit.com.br/168/606200727617977701339108963632.png', active: true, featured: false },
+];
+
 
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
@@ -266,12 +277,12 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19]);
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20]);
   console.log('Seed aplicado: 3 planos + links de produção + 140 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
@@ -295,7 +306,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
