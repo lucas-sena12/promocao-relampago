@@ -267,6 +267,17 @@ const NEW_DAILY_DEC20 = [
   { title: 'Blocos Magnéticos de Construção Brinquedo Educativo', store: 'Mercado Livre', oldPriceCents: 17800, priceCents: 8399, coupon: '', url: 'https://www.promobit.com.br/oferta/blocos-magneticos-criativos-para-criancas-3343115/', imageUrl: 'https://i.promobit.com.br/168/606200727617977701339108963632.png', active: true, featured: false },
 ];
 
+const NEW_DAILY_DEC21 = [
+  { title: 'JBL Bar 500 MK2 Barra de Som Soundbar 5.1 Canais Dolby Atmos 375W RMS Preta | Subwoofer Sem Fio de 10" MultiBeam 3.0', store: 'Amazon', oldPriceCents: 399900, priceCents: 279900, coupon: '', url: 'https://www.promobit.com.br/oferta/jbl-bar-500-mk2-barra-de-som-soundbar-51-canais-dolby-atmos-375w-rms-preta-subwoofer-sem-fio-de-10-multibeam-30-p-3344812/', imageUrl: 'https://i.promobit.com.br/168/917060993917978535829504327651.jpg', active: true, featured: true },
+  { title: 'Jogo de 6 Xícaras Dumiat de Vidro Bohemia 200ml', store: 'Mercado Livre', oldPriceCents: 3492, priceCents: 2400, coupon: '', url: 'https://www.promobit.com.br/oferta/jogo-de-6-xicaras-dumiat-de-vidro-bohemia-200ml-3344979/', imageUrl: 'https://i.promobit.com.br/168/119979688817978564672988668903.png', active: true, featured: false },
+  { title: 'Moletom Masculino Essentials Big Logo Adidas', store: 'Mercado Livre', oldPriceCents: 29999, priceCents: 15100, coupon: '', url: 'https://www.promobit.com.br/oferta/moletom-masculino-essentials-big-logo-adidas-3345045/', imageUrl: 'https://i.promobit.com.br/168/596468362317978574803157321220.png', active: true, featured: false },
+  { title: 'Protetor Solar em Bastão L\'Oréal Paris Solar Expertise Cloud Skin FPS 50 Invisível', store: 'Mercado Livre', oldPriceCents: 11215, priceCents: 6300, coupon: 'MELILOREAL', url: 'https://www.promobit.com.br/oferta/protetor-solar-em-bastao-loreal-paris-solar-expertise-cloud-skin-fps-50-invisivel-3345050/', imageUrl: 'https://i.promobit.com.br/168/990656993917978575387394465045.png', active: true, featured: false },
+  { title: 'Perfume Carolina Herrera 212 VIP Black Elixir Eau de Parfum Masculino 100 mL', store: 'Mercado Livre', oldPriceCents: 84900, priceCents: 59314, coupon: 'KITSDEPRESENTE', url: 'https://www.promobit.com.br/oferta/perfume-carolina-herrera-212-vip-black-elixir-eau-de-parfum-masculino-100-ml-3345055/', imageUrl: 'https://i.promobit.com.br/168/882535680017978575933189910249.png', active: true, featured: false },
+  { title: 'Tênis Nike Air Zoom Pegasus 42 Masculino', store: 'Nike', oldPriceCents: 99999, priceCents: 69900, coupon: '', url: 'https://www.promobit.com.br/oferta/tenis-nike-air-zoom-pegasus-42-masculino-3345056/', imageUrl: 'https://i.promobit.com.br/168/776420436117978575925557602573.png', active: true, featured: false },
+  { title: 'Little People Estábulo de Animais Fisher-Price Mattel', store: 'Mercado Livre', oldPriceCents: 38999, priceCents: 24500, coupon: '', url: 'https://www.promobit.com.br/oferta/little-people-estabulo-de-animais-fisher-price-mattel-3345011/', imageUrl: 'https://i.promobit.com.br/168/804720886117978570038695499165.png', active: true, featured: false },
+  { title: 'Nexgard Spectra Antipulgas e Vermífugo para Cães de 30,1 a 60kg 1 Tablete', store: 'Amazon', oldPriceCents: 19000, priceCents: 9200, coupon: '', url: 'https://www.promobit.com.br/oferta/nexgard-spectra-antipulgas-e-vermifugo-para-caes-de-301-a-60kg-1-tablete-3344938/', imageUrl: 'https://i.promobit.com.br/168/354973992717978569526674162749.png', active: true, featured: true },
+];
+
 
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
@@ -277,12 +288,12 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20]);
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21]);
   console.log('Seed aplicado: 3 planos + links de produção + 140 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
@@ -306,7 +317,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
