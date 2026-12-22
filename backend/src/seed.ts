@@ -279,6 +279,18 @@ const NEW_DAILY_DEC21 = [
 ];
 
 
+const NEW_DAILY_DEC22 = [
+  { title: 'GameSir Nova Lite com Hall Effect', store: 'Amazon', oldPriceCents: 26900, priceCents: 14769, coupon: '', url: 'https://www.promobit.com.br/oferta/gamesir-nova-lite-com-hall-effect-3348326/', imageUrl: 'https://i.promobit.com.br/168/509404619417979440196193846801.jpg', active: true, featured: true },
+  { title: 'Perfume Lancôme La Vie Est Belle EDP 30ml Feminino', store: 'Mercado Livre', oldPriceCents: 59900, priceCents: 28600, coupon: '', url: 'https://www.promobit.com.br/oferta/perfume-lancome-la-vie-est-belle-edp-30ml-feminino-3348303/', imageUrl: 'https://i.promobit.com.br/168/514706452617979436315451638999.png', active: true, featured: false },
+  { title: "Tênis Nike Air Force 1 '07 SE Feminino", store: 'Nike', oldPriceCents: 89999, priceCents: 59999, coupon: '', url: 'https://www.promobit.com.br/oferta/tenis-nike-air-force-1-07-feminino-3348292/', imageUrl: 'https://i.promobit.com.br/168/193252113317979434494602735537.png', active: true, featured: false },
+  { title: 'Mondial Cafeteira Elétrica Pretoinox C-43-20x-si', store: 'Amazon', oldPriceCents: 22990, priceCents: 11814, coupon: '', url: 'https://www.promobit.com.br/oferta/cafeteira-eletrica-mondial-c-32-15x-preta-26-xicaras-3348274/', imageUrl: 'https://i.promobit.com.br/168/800412697317979430981577753875.jpg', active: true, featured: false },
+  { title: 'Pack Bonecos Marvel Articulados: Homem Aranha, Homem De Ferro E Capitão América Da Hasbro', store: 'Mercado Livre', oldPriceCents: 11999, priceCents: 4600, coupon: '', url: 'https://www.promobit.com.br/oferta/pack-com-5-bonecos-marvel-3348267/', imageUrl: 'https://i.promobit.com.br/168/572747007817979430422960644158.png', active: true, featured: false },
+  { title: 'Feandrea Cama Ortopédica Para Cães De Médio Porte, Sofá Impermeável | Com Capa De Pelúcia Removível, 106 x 76 x 16 cm', store: 'Amazon', oldPriceCents: 35347, priceCents: 20819, coupon: '', url: 'https://www.promobit.com.br/oferta/feandrea-cama-ortopedica-para-caes-de-medio-porte-sofa-impermeavel-com-capa-de-pelucia-removivel-106-x-76-x-16-cm-c-3344737/', imageUrl: 'https://i.promobit.com.br/168/762471807117978511162990312508.jpg', active: true, featured: true },
+  { title: 'Conjunto Infantil Brandili Estampa Floral Off White', store: 'Dafiti', oldPriceCents: 17990, priceCents: 7999, coupon: '', url: 'https://www.promobit.com.br/oferta/conjunto-infantil-brandili-estampa-floral-off-white-3348328/', imageUrl: 'https://i.promobit.com.br/168/457435806417979440736841009966.png', active: true, featured: false },
+  { title: 'Cadeira Gamer Heron Vermelho TGT-HRTC3-BLRD', store: 'Shopee', oldPriceCents: 59209, priceCents: 39900, coupon: '', url: 'https://www.promobit.com.br/oferta/cadeira-gamer-tgt-heron-tc3-preto-e-vermelho-tgt-hrtc3-blrd-3347898/', imageUrl: 'https://i.promobit.com.br/168/883167343817979361989226500255.jpg', active: true, featured: false },
+];
+
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -288,13 +300,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21]);
-  console.log('Seed aplicado: 3 planos + links de produção + 140 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22]);
+  console.log('Seed aplicado: 3 planos + links de produção + 164 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -317,7 +329,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
