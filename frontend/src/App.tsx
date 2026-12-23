@@ -588,7 +588,7 @@ export default function App() {
           As melhores promoções da Amazon, AliExpress, Shopee e outras lojas, garimpadas e reunidas em um só lugar.
         </p>
         <p className="deal-count">
-          {state?.dealCount ?? 0} {(state?.dealCount ?? 0) === 1 ? 'oferta ativa agora' : 'ofertas ativas agora'}
+          {state ? `${state.dealCount} ${state.dealCount === 1 ? 'oferta ativa agora' : 'ofertas ativas agora'}` : 'Carregando ofertas…'}
         </p>
         <p className="deal-count-note">
           As ofertas ficam só dentro da Área do Assinante, para quem já tem acesso liberado.
