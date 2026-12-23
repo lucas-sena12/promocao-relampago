@@ -290,6 +290,17 @@ const NEW_DAILY_DEC22 = [
   { title: 'Cadeira Gamer Heron Vermelho TGT-HRTC3-BLRD', store: 'Shopee', oldPriceCents: 59209, priceCents: 39900, coupon: '', url: 'https://www.promobit.com.br/oferta/cadeira-gamer-tgt-heron-tc3-preto-e-vermelho-tgt-hrtc3-blrd-3347898/', imageUrl: 'https://i.promobit.com.br/168/883167343817979361989226500255.jpg', active: true, featured: false },
 ];
 
+const NEW_DAILY_DEC23 = [
+  { title: 'Shorts Feminino Poliéster Com Elastano Academia Praia Laser Preto Liso GG', store: 'Mercado Livre', oldPriceCents: 6554, priceCents: 3199, coupon: '', url: 'https://www.promobit.com.br/oferta/shorts-feminino-poliester-com-elastano-academia-praia-laser-preto-liso-gg-3351562/', imageUrl: 'https://i.promobit.com.br/168/395540239717980299795233767832.png', active: true, featured: false },
+  { title: 'Smart TV Samsung 43 Pol Full HD F6000F', store: 'Mercado Livre', oldPriceCents: 245900, priceCents: 179900, coupon: '', url: 'https://www.promobit.com.br/oferta/smart-tv-samsung-43-pol-full-hd-f6000f-3351563/', imageUrl: 'https://i.promobit.com.br/168/267212994717980299784838647563.png', active: true, featured: true },
+  { title: 'Sanduicheira Elétrica Cadence Achegue Verde', store: 'Shopee', oldPriceCents: 14047, priceCents: 8541, coupon: '', url: 'https://www.promobit.com.br/oferta/sanduicheira-eletrica-cadence-achegue-verde-3351556/', imageUrl: 'https://i.promobit.com.br/168/356425490517980298542644201605.jpg', active: true, featured: false },
+  { title: 'Tenis Masculino Spry Fila Castanho Claro/Preto/Laranja Liso 43 BR', store: 'Mercado Livre', oldPriceCents: 32999, priceCents: 17700, coupon: 'MELILI', url: 'https://www.promobit.com.br/oferta/tenis-masculino-spry-fila-castanho-claropretolaranja-liso-43-br-3351553/', imageUrl: 'https://i.promobit.com.br/168/792915799217980298011595322425.png', active: true, featured: false },
+  { title: 'Kit 2 Body Splash Goat By Matheus Ueta 200ml Barbours', store: 'Mercado Livre', oldPriceCents: 13790, priceCents: 9900, coupon: 'MELILI', url: 'https://www.promobit.com.br/oferta/kit-2-body-splash-goat-by-matheus-ueta-200ml-barbours-3351554/', imageUrl: 'https://i.promobit.com.br/168/285761719817980298003237695217.png', active: true, featured: false },
+  { title: 'Hada Labo Gokujyun Oil Cleansing Óleo De Limpeza Facial Demaquilante Com Ácido Hialurônico 200ml', store: 'Amazon', oldPriceCents: 9400, priceCents: 6101, coupon: '', url: 'https://www.promobit.com.br/oferta/hada-labo-gokujyun-oil-cleansing-oleo-de-limpeza-facial-demaquilante-com-acido-hialuronico-200ml-3351538/', imageUrl: 'https://i.promobit.com.br/168/393390359117980297045234100220.jpg', active: true, featured: false },
+  { title: 'Bicicleta Infantil Aro 12 Rodinhas', store: 'Shopee', oldPriceCents: 32623, priceCents: 17000, coupon: '', url: 'https://www.promobit.com.br/oferta/bicicleta-infantil-aro-12-rodinhas-3351483/', imageUrl: 'https://i.promobit.com.br/168/287662789417980294723209606806.png', active: true, featured: true },
+  { title: 'Patinete Infantil 3 Rodas com Led Luzes Dobrável Ajustável', store: 'Shopee', oldPriceCents: 13921, priceCents: 3900, coupon: '', url: 'https://www.promobit.com.br/oferta/patinete-infantil-3-rodas-com-led-luzes-dobravel-ajustavel-3351436/', imageUrl: 'https://i.promobit.com.br/168/711571786017980281978293907416.jpg', active: true, featured: false },
+];
+
 
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
@@ -300,13 +311,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22]);
-  console.log('Seed aplicado: 3 planos + links de produção + 164 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23]);
+  console.log('Seed aplicado: 3 planos + links de produção + 172 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -329,7 +340,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
