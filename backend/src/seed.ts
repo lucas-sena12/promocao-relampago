@@ -302,6 +302,18 @@ const NEW_DAILY_DEC23 = [
 ];
 
 
+const NEW_DAILY_DEC24 = [
+  { title: 'Notebook Lenovo IdeaPad Slim 3 AMD Ryzen 7 8840HS 8GB RAM SSD 512GB 15,3 FHD Windows 11 Cinza', store: 'KaBuM!', oldPriceCents: 823412, priceCents: 395910, coupon: 'NATALNOTE10', url: 'https://www.promobit.com.br/oferta/notebook-lenovo-ideapad-slim-3-amd-ryzen-7-8840hs-8gb-ram-amd-radeon-780m-ssd-512gb-15-3-fhd-windows-11-82x2000jbr-cinza-3354392/', imageUrl: 'https://i.promobit.com.br/168/320995567717981157146520174845.png', active: true, featured: true },
+  { title: 'Perfume Masculino Emporio Armani Stronger With You Edt 100ml', store: 'Mercado Livre', oldPriceCents: 78900, priceCents: 39400, coupon: 'BOASFESTAS', url: 'https://www.promobit.com.br/oferta/perfume-emporio-armani-stronger-with-you-eau-de-toilette-100ml-3354400/', imageUrl: 'https://i.promobit.com.br/168/737812957317981158626549309814.png', active: true, featured: true },
+  { title: 'Hidratante Corporal Acerola Tododía 400ml Natura', store: 'Mercado Livre', oldPriceCents: 7890, priceCents: 4690, coupon: '', url: 'https://www.promobit.com.br/oferta/creme-desodorante-nutritivo-para-o-corpo-tododia-natura-macadamia-400ml-3354428/', imageUrl: 'https://i.promobit.com.br/168/873137401717981164362561905190.png', active: true, featured: false },
+  { title: 'Fritadeira Sem Óleo 4,2l Cadence Delicook Fryer Cor Preto', store: 'Mercado Livre', oldPriceCents: 39900, priceCents: 18599, coupon: '', url: 'https://www.promobit.com.br/oferta/fritadeira-eletrica-sem-oleo-air-fryer-cadence-3l-frt515-3354364/', imageUrl: 'https://i.promobit.com.br/168/285111069117981151769013853513.png', active: true, featured: false },
+  { title: 'Tênis Casual Kappa Zenit Conforto', store: 'Mercado Livre', oldPriceCents: 22999, priceCents: 9400, coupon: '', url: 'https://www.promobit.com.br/oferta/tenis-kappa-run-200-masculino-3354380/', imageUrl: 'https://i.promobit.com.br/168/674394904017981154237975194666.png', active: true, featured: false },
+  { title: 'Camiseta Dri-FIT Nike Flex Masculina', store: 'Nike', oldPriceCents: 12999, priceCents: 5999, coupon: '', url: 'https://www.promobit.com.br/oferta/camiseta-nike-dri-fit-park-vii-masculina-3354346/', imageUrl: 'https://i.promobit.com.br/168/240250632017981150099194885192.png', active: true, featured: false },
+  { title: 'Miniatura McLaren F1 MCL38 2024 escala 1:43 Bburago', store: 'Amazon', oldPriceCents: 7300, priceCents: 5090, coupon: '', url: 'https://www.promobit.com.br/oferta/miniatura-mclaren-f1-mcl38-2024-escala-143-bburago-3354389/', imageUrl: 'https://i.promobit.com.br/168/355379957717981155939164972400.jpg', active: true, featured: false },
+  { title: 'Magnus Ração Todo Dia Para Cães Adultos Médios E Grandes 10,1 Kg', store: 'Amazon', oldPriceCents: 8090, priceCents: 5902, coupon: '', url: 'https://www.promobit.com.br/oferta/magnus-racao-todo-dia-para-caes-adultos-medios-e-grandes-10-1-kg-3354278/', imageUrl: 'https://i.promobit.com.br/168/742715264317981139836354121223.jpg', active: true, featured: false },
+];
+
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -311,13 +323,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23]);
-  console.log('Seed aplicado: 3 planos + links de produção + 172 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24]);
+  console.log('Seed aplicado: 3 planos + links de produção + 180 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -340,7 +352,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
