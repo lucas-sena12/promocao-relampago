@@ -313,6 +313,17 @@ const NEW_DAILY_DEC24 = [
   { title: 'Magnus Ração Todo Dia Para Cães Adultos Médios E Grandes 10,1 Kg', store: 'Amazon', oldPriceCents: 8090, priceCents: 5902, coupon: '', url: 'https://www.promobit.com.br/oferta/magnus-racao-todo-dia-para-caes-adultos-medios-e-grandes-10-1-kg-3354278/', imageUrl: 'https://i.promobit.com.br/168/742715264317981139836354121223.jpg', active: true, featured: false },
 ];
 
+const NEW_DAILY_DEC25 = [
+  { title: 'Lattafa Asad Black Intense EDP Masculino 100ml', store: 'Mercado Livre', oldPriceCents: 25800, priceCents: 13600, coupon: '', url: 'https://www.promobit.com.br/oferta/lattafa-asad-black-intense-edp-masculino-100ml-3355643/', imageUrl: 'https://i.promobit.com.br/168/576515620817981608329130905743.png', active: true, featured: true },
+  { title: 'Philco Multiprocessador 1000W 5 em 1 PMP10A 127W', store: 'Amazon', oldPriceCents: 40900, priceCents: 26991, coupon: '', url: 'https://www.promobit.com.br/oferta/philco-multiprocessador-1000w-5-em-1-pmp10a-127w-3355781/', imageUrl: 'https://i.promobit.com.br/168/154839595817982012711998367345.jpg', active: true, featured: false },
+  { title: 'Tênis QIX Combat 3 Vulcan 07 Streetwear Skatista Slim - PinkBranco', store: 'Shopee', oldPriceCents: 29255, priceCents: 15048, coupon: '', url: 'https://www.promobit.com.br/oferta/tenis-qix-combat-3-vulcan-07-streetwear-skatista-slim-pinkbranco-3355798/', imageUrl: 'https://i.promobit.com.br/static/p/168/697523762217982022526026158877.jpg', active: true, featured: false },
+  { title: 'Cetaphil Creme Hidratante', store: 'Amazon', oldPriceCents: 10490, priceCents: 7190, coupon: '', url: 'https://www.promobit.com.br/oferta/cetaphil-creme-hidratante-3355767/', imageUrl: 'https://i.promobit.com.br/168/994938389617982009149111040862.jpg', active: true, featured: false },
+  { title: 'Regata Feminina Lança Perfume Estampada Bege', store: 'Dafiti', oldPriceCents: 25999, priceCents: 10999, coupon: '', url: 'https://www.promobit.com.br/oferta/regata-feminina-lanca-perfume-estampada-bege-3355800/', imageUrl: 'https://i.promobit.com.br/168/115198174217982023489343837762.png', active: true, featured: false },
+  { title: 'Mouse Sem Fio Office Pro 2.4 GHz + 5 Botões', store: 'Shopee', oldPriceCents: 3500, priceCents: 1995, coupon: '', url: 'https://www.promobit.com.br/oferta/mouse-sem-fio-office-pro-24-ghz-5-botoes-3355808/', imageUrl: 'https://i.promobit.com.br/168/976867322717982027127644895757.jpg', active: true, featured: false },
+  { title: 'Cadeira de Escritório Ergonômica Giratória Presidente com Apoio Lombar Braços Ajustáveis e Tecido Mesh- LARUNO', store: 'Shopee', oldPriceCents: 121182, priceCents: 36186, coupon: '', url: 'https://www.promobit.com.br/oferta/cadeira-de-escritorio-ergonomica-giratoria-presidente-com-apoio-lombar-bracos-ajustaveis-e-tecido-mesh-laruno-3355807/', imageUrl: 'https://i.promobit.com.br/168/809765704117982026506301381266.jpg', active: true, featured: true },
+  { title: 'Pack Nestle Purina Friskies Racao Umida Para Gatos Adultos, 15 Saches 85g', store: 'Amazon', oldPriceCents: 5744, priceCents: 2707, coupon: '', url: 'https://www.promobit.com.br/oferta/pack-nestle-purina-friskies-racao-umida-para-gatos-adultos-15-saches-85g-3346427/', imageUrl: 'https://i.promobit.com.br/168/719597501717978810764371142124.png', active: true, featured: false },
+];
+
 
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
@@ -323,13 +334,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24]);
-  console.log('Seed aplicado: 3 planos + links de produção + 180 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25]);
+  console.log('Seed aplicado: 3 planos + links de produção + 188 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -352,7 +363,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
