@@ -325,6 +325,17 @@ const NEW_DAILY_DEC25 = [
 ];
 
 
+const NEW_DAILY_DEC26 = [
+  { title: 'Console Nintendo Switch OLED + Super Mario Bros + 3 Meses NSO', store: 'Shopee', oldPriceCents: 270135, priceCents: 183908, coupon: '', url: 'https://www.promobit.com.br/oferta/console-nintendo-switch-oled-super-mario-bros-3-meses-nso-3357062/', imageUrl: 'https://i.promobit.com.br/168/807104898217982891122107530829.jpg', active: true, featured: true },
+  { title: 'Perfume Dolce & Gabbana Devotion EDP 100ml', store: 'Mercado Livre', oldPriceCents: 121989, priceCents: 39100, coupon: '', url: 'https://www.promobit.com.br/oferta/perfume-dolce-gabbana-devotion-edp-100ml-3356500/', imageUrl: 'https://i.promobit.com.br/168/196368271217982375115047485337.png', active: true, featured: true },
+  { title: 'Tênis de Corrida Diadora Mythos Blushield 8 Vortice HIP W Feminino', store: 'Centauro', oldPriceCents: 69999, priceCents: 22680, coupon: 'PAZ10', url: 'https://www.promobit.com.br/oferta/tenis-de-corrida-diadora-mythos-blushield-8-vortice-hip-w-feminino-3357052/', imageUrl: 'https://i.promobit.com.br/168/653747299017982888146453844703.png', active: true, featured: false },
+  { title: 'Kit 10 Potes 1 Litro Transparente Tampa Hermetica Reutilizavel', store: 'Mercado Livre', oldPriceCents: 5590, priceCents: 2900, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-10-potes-1-litro-transparente-tampa-hermetica-reutilizavel-3357037/', imageUrl: 'https://i.promobit.com.br/168/148845862817982882759827330090.png', active: true, featured: false },
+  { title: 'Bemdita Ghee Óleo De Mamão 50ml , Lola Cosmetics', store: 'Amazon', oldPriceCents: 4490, priceCents: 1200, coupon: '', url: 'https://www.promobit.com.br/oferta/bemdita-ghee-oleo-de-mamao-50ml-lola-cosmetics-3357017/', imageUrl: 'https://i.promobit.com.br/168/527801836517982887693275710922.png', active: true, featured: false },
+  { title: 'Kit de Construção LEGO Technic Dodge Charger RT 1516 Peças', store: 'Amazon', oldPriceCents: 129999, priceCents: 79990, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-de-construcao-lego-technic-dodge-charger-rt-1516-pecas-3357027/', imageUrl: 'https://i.promobit.com.br/168/148879466217982880988737860995.jpg', active: true, featured: false },
+  { title: 'Pet Games Comedouro Brinquedo Redondog Tamanho Médio Para Cães', store: 'Amazon', oldPriceCents: 5499, priceCents: 3846, coupon: '', url: 'https://www.promobit.com.br/oferta/pet-games-comedouro-brinquedo-redondog-tamanho-medio-para-caes-3356885/', imageUrl: 'https://i.promobit.com.br/168/416866249017982844349484410378.jpg', active: true, featured: false },
+  { title: 'Bolsa Média Colcci Alça Trançada Bege', store: 'Dafiti', oldPriceCents: 89990, priceCents: 42999, coupon: '', url: 'https://www.promobit.com.br/oferta/bolsa-media-colcci-alca-trancada-bege-3357059/', imageUrl: 'https://i.promobit.com.br/168/593831178317982890544392880002.png', active: true, featured: false },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -334,13 +345,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25]);
-  console.log('Seed aplicado: 3 planos + links de produção + 188 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26]);
+  console.log('Seed aplicado: 3 planos + links de produção + 196 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -363,7 +374,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
