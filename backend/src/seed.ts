@@ -336,6 +336,17 @@ const NEW_DAILY_DEC26 = [
   { title: 'Bolsa Média Colcci Alça Trançada Bege', store: 'Dafiti', oldPriceCents: 89990, priceCents: 42999, coupon: '', url: 'https://www.promobit.com.br/oferta/bolsa-media-colcci-alca-trancada-bege-3357059/', imageUrl: 'https://i.promobit.com.br/168/593831178317982890544392880002.png', active: true, featured: false },
 ];
 
+const NEW_DAILY_DEC27 = [
+  { title: 'Jogo Sonic Racing Crossworlds Launch Edition Ps5 Fisico', store: 'Mercado Livre', oldPriceCents: 37971, priceCents: 14997, coupon: '', url: 'https://www.promobit.com.br/oferta/jogo-sonic-racing-crossworlds-launch-edition-ps5-fisico-3358459/', imageUrl: 'https://i.promobit.com.br/168/632443547817983751506959318633.png', active: true, featured: true },
+  { title: 'Perfume Dolce & Gabbana Q Eau de Parfum Intense 100ml', store: 'Amazon', oldPriceCents: 115900, priceCents: 59612, coupon: '', url: 'https://www.promobit.com.br/oferta/perfume-dolce-gabbana-q-eau-de-parfum-intense-100ml-3358411/', imageUrl: 'https://i.promobit.com.br/168/208438942717983737706143008875.jpg', active: true, featured: true },
+  { title: 'Kit Para Cozinha 12 Peças Com Jogo De Panelas Preto E Utensilios Tramontina Turim', store: 'Amazon', oldPriceCents: 59990, priceCents: 30390, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-para-cozinha-12-pecas-com-jogo-de-panelas-preto-e-utensilios-tramontina-turim-3358034/', imageUrl: 'https://i.promobit.com.br/168/477831270317983261347670840266.jpg', active: true, featured: false },
+  { title: 'Tênis Lacoste T-Base Masculino', store: 'Netshoes', oldPriceCents: 39900, priceCents: 20999, coupon: '', url: 'https://www.promobit.com.br/oferta/tenis-lacoste-t-base-masculino-3358368/', imageUrl: 'https://i.promobit.com.br/168/993796792517983718504999951201.png', active: true, featured: false },
+  { title: 'Brinquedo Educativos Pica Pau Magnético Montessori 3 Anos', store: 'Mercado Livre', oldPriceCents: 13299, priceCents: 3900, coupon: '', url: 'https://www.promobit.com.br/oferta/brinquedo-educativos-pica-pau-magnetico-montessori-3-anos-3358475/', imageUrl: 'https://i.promobit.com.br/168/977943778317983754573444618313.png', active: true, featured: false },
+  { title: 'Smartphone Motorola Edge 70 Pro 5G 512GB 12GB RAM Tela 1.5K Extreme AMOLED 144Hz', store: 'Magazine Luiza', oldPriceCents: 499900, priceCents: 386910, coupon: '', url: 'https://www.promobit.com.br/oferta/smartphone-motorola-edge-70-pro-5g-512gb-12gb-ram-12gb-ram-boost-4-cameras-de-50mp-tela-15k-extreme-amoled-144hzbat-3358387/', imageUrl: 'https://i.promobit.com.br/168/784274150517979426872287857091.png', active: true, featured: false },
+  { title: 'Camiseta Gap Reta Logo Off White', store: 'Dafiti', oldPriceCents: 29999, priceCents: 12499, coupon: '', url: 'https://www.promobit.com.br/oferta/camiseta-gap-reta-logo-off-white-3358473/', imageUrl: 'https://i.promobit.com.br/168/599857848317983754542784197408.png', active: true, featured: false },
+  { title: 'Decolab Jogo De Cama Queen Completo 100% Algodão Macio Cinza Escuro', store: 'Amazon', oldPriceCents: 24990, priceCents: 13078, coupon: '', url: 'https://www.promobit.com.br/oferta/decolab-jogo-de-cama-queen-completo-100-algodao-macio-cinza-escuro-inclui-lencol-com-elastico-lencol-superior-e-2-fr-3356558/', imageUrl: 'https://i.promobit.com.br/168/459367006017982399743682209674.jpg', active: true, featured: false },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -345,13 +356,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26]);
-  console.log('Seed aplicado: 3 planos + links de produção + 196 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27]);
+  console.log('Seed aplicado: 3 planos + links de produção + 204 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -374,7 +385,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
