@@ -347,6 +347,20 @@ const NEW_DAILY_DEC27 = [
   { title: 'Decolab Jogo De Cama Queen Completo 100% Algodão Macio Cinza Escuro', store: 'Amazon', oldPriceCents: 24990, priceCents: 13078, coupon: '', url: 'https://www.promobit.com.br/oferta/decolab-jogo-de-cama-queen-completo-100-algodao-macio-cinza-escuro-inclui-lencol-com-elastico-lencol-superior-e-2-fr-3356558/', imageUrl: 'https://i.promobit.com.br/168/459367006017982399743682209674.jpg', active: true, featured: false },
 ];
 
+// Ofertas diárias 28/12/2026 — 8 novas de tudo, COM foto, verificadas nas
+// páginas individuais de oferta do Promobit indicadas em cada url na manhã
+// de 28/12/2026 (postadas minutos antes). Total esperado: 204 + 8 = 212.
+const NEW_DAILY_DEC28 = [
+  { title: 'Kit Cuba Gourmet Cozinha Aço Inox 60x42cm + Torneira Gourmet', store: 'Mercado Livre', oldPriceCents: 65099, priceCents: 29500, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-cuba-gourmet-cozinha-aco-inox-60x42cm-torneira-gourmet-3360082/', imageUrl: 'https://i.promobit.com.br/168/341413010417984620394190066137.png', active: true, featured: true },
+  { title: 'Refrigerante Zero Pepsi, Black, Lata 350ml, Pack Com 12 Unidades', store: 'Amazon', oldPriceCents: 4788, priceCents: 2900, coupon: '', url: 'https://www.promobit.com.br/oferta/refrigerante-zero-pepsi-black-lata-350ml-pack-com-12-unidades-3360078/', imageUrl: 'https://i.promobit.com.br/168/822036651917984622928467803299.png', active: true, featured: false },
+  { title: 'Kit 3 Regata Dry-fit Lisa Masculina Sandrini Academia Treino', store: 'Mercado Livre', oldPriceCents: 12891, priceCents: 6900, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-3-regata-dry-fit-masculina-academia-corrida-musculacao-3360075/', imageUrl: 'https://i.promobit.com.br/168/274722140517984619235564634377.png', active: true, featured: false },
+  { title: 'Fone de Ouvido Bluetooth Boytond S19AI com Tradução e 56h de Bateria', store: 'Mercado Livre', oldPriceCents: 19747, priceCents: 6299, coupon: '', url: 'https://www.promobit.com.br/oferta/fone-de-ouvido-sem-fio-bluetooth-boytond-pro-tws-3360074/', imageUrl: 'https://i.promobit.com.br/168/293871871117984618562758483062.png', active: true, featured: false },
+  { title: 'Tênis Fila Progress Lite Masculino Leve Confortável Treino Grafite Preto Verde Limão Liso 39 Br', store: 'Mercado Livre', oldPriceCents: 29700, priceCents: 19900, coupon: '', url: 'https://www.promobit.com.br/oferta/tenis-masculino-fila-court-90-3360070/', imageUrl: 'https://i.promobit.com.br/168/176846983917984618061479622673.png', active: true, featured: false },
+  { title: 'Perfume Shakira Dance Red Midnight EDT 80ml', store: 'Mercado Livre', oldPriceCents: 21900, priceCents: 10100, coupon: '', url: 'https://www.promobit.com.br/oferta/perfume-shakira-dance-red-midnight-edt-80ml-3360066/', imageUrl: 'https://i.promobit.com.br/168/277729508817984617372818571857.png', active: true, featured: false },
+  { title: 'Bepantol Baby Pomada Assadura Bebe Hipoalergênica 200g', store: 'Amazon', oldPriceCents: 9990, priceCents: 7300, coupon: '', url: 'https://www.promobit.com.br/oferta/bepantol-baby-pomada-assadura-bebe-hipoalergenica-200g-3360059/', imageUrl: 'https://i.promobit.com.br/168/827683759417984615543959434618.jpg', active: true, featured: false },
+  { title: 'Robô Aspirador Rcv 1 Karcher', store: 'Amazon', oldPriceCents: 103920, priceCents: 54525, coupon: '', url: 'https://www.promobit.com.br/oferta/robo-aspirador-rcv-1-karcher-3360047/', imageUrl: 'https://i.promobit.com.br/168/232323737517984613111458995723.jpg', active: true, featured: true },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -356,13 +370,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27]);
-  console.log('Seed aplicado: 3 planos + links de produção + 204 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28]);
+  console.log('Seed aplicado: 3 planos + links de produção + 212 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -385,7 +399,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
