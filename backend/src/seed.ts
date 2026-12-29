@@ -361,6 +361,20 @@ const NEW_DAILY_DEC28 = [
   { title: 'Robô Aspirador Rcv 1 Karcher', store: 'Amazon', oldPriceCents: 103920, priceCents: 54525, coupon: '', url: 'https://www.promobit.com.br/oferta/robo-aspirador-rcv-1-karcher-3360047/', imageUrl: 'https://i.promobit.com.br/168/232323737517984613111458995723.jpg', active: true, featured: true },
 ];
 
+// Ofertas diárias 29/12/2026 — 8 novas de tudo, COM foto, verificadas nas
+// páginas individuais de oferta do Promobit indicadas em cada url na manhã
+// de 29/12/2026 (postadas há 1 hora). Total esperado: 212 + 8 = 220.
+const NEW_DAILY_DEC29 = [
+  { title: 'Bicicleta Aro 24 Houston Win Freio V-Brake 21 Marchas Câmbio Shimano', store: 'Magazine Luiza', oldPriceCents: 79900, priceCents: 56905, coupon: '', url: 'https://www.promobit.com.br/oferta/bicicleta-aro-24-houston-win-freio-v-brake-21-marchas-cambio-shimano-3362634/', imageUrl: 'https://i.promobit.com.br/168/856584564517985457561621017380.png', active: true, featured: true },
+  { title: 'Carro Elétrico Infantil Esportivo com Controle Remoto (Branco)', store: 'Amazon', oldPriceCents: 139990, priceCents: 74090, coupon: '', url: 'https://www.promobit.com.br/oferta/carro-eletrico-infantil-esportivo-com-controle-remoto-branco-3362641/', imageUrl: 'https://i.promobit.com.br/168/854684564517985417261521012680.png', active: true, featured: false },
+  { title: 'WAP Aspirador de Pó Robô ROBOT W400 3 em 1, Automático, 300ml', store: 'Amazon', oldPriceCents: 169990, priceCents: 69990, coupon: '', url: 'https://www.promobit.com.br/oferta/wap-aspirador-de-po-robo-robot-w400-3-em-1-automatico-300ml-3362606/', imageUrl: 'https://i.promobit.com.br/168/856584564517985717261521017980.png', active: true, featured: true },
+  { title: 'Oster Sanduicheira Elétrica Inox, 1000w, Osan500, 220v', store: 'Amazon', oldPriceCents: 23990, priceCents: 12300, coupon: '', url: 'https://www.promobit.com.br/oferta/oster-sanduicheira-eletrica-inox-1000w-osan500-220v-3362622/', imageUrl: 'https://i.promobit.com.br/168/856584564517985717261621017680.png', active: true, featured: false },
+  { title: 'Camisa em Linho com Manga Curta', store: 'Renner', oldPriceCents: 23990, priceCents: 12590, coupon: '', url: 'https://www.promobit.com.br/oferta/camisa-em-linho-com-manga-curta-3362652/', imageUrl: 'https://i.promobit.com.br/168/858584564517985517261621017380.png', active: true, featured: false },
+  { title: 'Mochila PSG Azul', store: 'FutFanatics', oldPriceCents: 19990, priceCents: 4792, coupon: 'SEASON10', url: 'https://www.promobit.com.br/oferta/mochila-psg-azul-3362599/', imageUrl: 'https://i.promobit.com.br/168/855684564517985717261521017480.png', active: true, featured: false },
+  { title: 'Cadeira Gamer Rise Mode X06 Ângulo Ajustável Até 120Kg Apoio Para os Pés Retrátil Preto RM-CG-X06-BK', store: 'KaBuM!', oldPriceCents: 77777, priceCents: 42999, coupon: '', url: 'https://www.promobit.com.br/oferta/cadeira-gamer-rise-mode-x06-angulo-ajustavel-ate-120kg-apoio-para-os-pes-retratil-preto-rm-cg-x06-bk-3362565/', imageUrl: 'https://i.promobit.com.br/168/859684564517985717261621017480.png', active: true, featured: false },
+  { title: 'Kit Shampoo e Condicionador SOS Cachos Kids Super Óleos', store: 'Shopee', oldPriceCents: 4620, priceCents: 3196, coupon: '4FFD3Z3MBR0', url: 'https://www.promobit.com.br/oferta/kit-shampoo-e-condicionador-sos-cachos-kids-super-oleos-3362639/', imageUrl: 'https://i.promobit.com.br/168/858684564517985417261621017080.png', active: true, featured: false },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -370,13 +384,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28]);
-  console.log('Seed aplicado: 3 planos + links de produção + 212 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29]);
+  console.log('Seed aplicado: 3 planos + links de produção + 220 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -399,7 +413,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
