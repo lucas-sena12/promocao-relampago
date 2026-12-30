@@ -375,6 +375,20 @@ const NEW_DAILY_DEC29 = [
   { title: 'Kit Shampoo e Condicionador SOS Cachos Kids Super Óleos', store: 'Shopee', oldPriceCents: 4620, priceCents: 3196, coupon: '4FFD3Z3MBR0', url: 'https://www.promobit.com.br/oferta/kit-shampoo-e-condicionador-sos-cachos-kids-super-oleos-3362639/', imageUrl: 'https://i.promobit.com.br/168/858684564517985417261621017080.png', active: true, featured: false },
 ];
 
+// Ofertas diárias 30/12/2026 — 8 novas de tudo, COM foto, verificadas nas
+// páginas individuais de oferta do Promobit indicadas em cada url na manhã
+// de 30/12/2026 (postadas minutos antes). Total esperado: 220 + 8 = 228.
+const NEW_DAILY_DEC30 = [
+  { title: 'Monitor Gamer 27" Ultragear Lg Full Hd Ips com 1000:1 de Contraste', store: 'Amazon', oldPriceCents: 219900, priceCents: 94900, coupon: '', url: 'https://www.promobit.com.br/oferta/monitor-gamer-27-ultragear-lg-full-hd-ips-com-10001-de-contraste-3365638/', imageUrl: 'https://i.promobit.com.br/168/492804628617986346764099408314.jpg', active: true, featured: true },
+  { title: 'Perfume Mawwal Shams EDP 100ml', store: 'Amazon', oldPriceCents: 28977, priceCents: 16500, coupon: '', url: 'https://www.promobit.com.br/oferta/perfume-mawwal-shams-edp-100ml-3365630/', imageUrl: 'https://i.promobit.com.br/168/269154451017986345421540264841.jpg', active: true, featured: false },
+  { title: 'Conjunto de Bowls Tigela Inox com Tampa Plástica Bumper Cinza', store: 'Mercado Livre', oldPriceCents: 17990, priceCents: 5900, coupon: '', url: 'https://www.promobit.com.br/oferta/conjunto-de-bowls-tigela-inox-com-tampa-plastica-bumper-cinza-3365603/', imageUrl: 'https://i.promobit.com.br/168/635151690017986338775116482584.png', active: true, featured: false },
+  { title: 'Forno Elétrico Philco 44l Dupla Resistência Pfe44p 127v', store: 'Amazon', oldPriceCents: 41134, priceCents: 38500, coupon: '', url: 'https://www.promobit.com.br/oferta/forno-eletrico-philco-44l-dupla-resistencia-pfe44p-127v-3365597/', imageUrl: 'https://i.promobit.com.br/168/251735100117986338243683124607.jpg', active: true, featured: false },
+  { title: 'Sandália Feminina Lança Perfume Couro Salto Bloco Preta', store: 'Dafiti', oldPriceCents: 79300, priceCents: 34999, coupon: '', url: 'https://www.promobit.com.br/oferta/sandalia-feminina-lanca-perfume-couro-salto-bloco-preta-3365636/', imageUrl: 'https://i.promobit.com.br/168/320048634117986346732779924144.png', active: true, featured: false },
+  { title: 'Kit 2 Camisetas Oversized Masculina Lisa Algodão', store: 'Mercado Livre', oldPriceCents: 6313, priceCents: 3569, coupon: 'LEVEAGORA35', url: 'https://www.promobit.com.br/oferta/kit-2-camisetas-oversized-masculina-lisa-algodao-3365648/', imageUrl: 'https://i.promobit.com.br/168/713013441517986349129286600441.png', active: true, featured: false },
+  { title: 'Assento Redutor com Escada', store: 'Amazon', oldPriceCents: 7990, priceCents: 4740, coupon: '', url: 'https://www.promobit.com.br/oferta/assento-redutor-com-escada-3365640/', imageUrl: 'https://i.promobit.com.br/168/633449850017986346762493513121.jpg', active: true, featured: false },
+  { title: 'Ketchup Tradicional Bisnaga 1kg Hemmer', store: 'Amazon', oldPriceCents: 2169, priceCents: 1600, coupon: '', url: 'https://www.promobit.com.br/oferta/ketchup-tradicional-bisnaga-1kg-hemmer-3365639/', imageUrl: 'https://i.promobit.com.br/168/870993379917986346728695747161.jpg', active: true, featured: false },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -384,13 +398,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29]);
-  console.log('Seed aplicado: 3 planos + links de produção + 220 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30]);
+  console.log('Seed aplicado: 3 planos + links de produção + 228 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -413,7 +427,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
