@@ -389,6 +389,17 @@ const NEW_DAILY_DEC30 = [
   { title: 'Ketchup Tradicional Bisnaga 1kg Hemmer', store: 'Amazon', oldPriceCents: 2169, priceCents: 1600, coupon: '', url: 'https://www.promobit.com.br/oferta/ketchup-tradicional-bisnaga-1kg-hemmer-3365639/', imageUrl: 'https://i.promobit.com.br/168/870993379917986346728695747161.jpg', active: true, featured: false },
 ];
 
+const NEW_DAILY_DEC31 = [
+  { title: 'Drone Dji Mini 5 Pro Fly More Combo Com Câmera 4K Gps E Sensor 1', store: 'Mercado Livre', oldPriceCents: 1139000, priceCents: 689900, coupon: '', url: 'https://www.promobit.com.br/oferta/drone-dji-mini-5-pro-fly-more-combo-com-camera-4k-gps-e-sensor-1-3367859/', imageUrl: 'https://i.promobit.com.br/168/523250608417987209211924970131.png', active: true, featured: true },
+  { title: 'Perfume árabe French Avenue Royal Blend 100ml', store: 'Mercado Livre', oldPriceCents: 89990, priceCents: 22900, coupon: '', url: 'https://www.promobit.com.br/oferta/perfume-arabe-french-avenue-royal-blend-100ml-3367854/', imageUrl: 'https://i.promobit.com.br/168/872362433717987209255278030869.png', active: true, featured: false },
+  { title: 'Praxis Lava Louças Portátil 3L 8 Programas de Lavagem 127V Preto', store: 'Amazon', oldPriceCents: 149990, priceCents: 88900, coupon: '', url: 'https://www.promobit.com.br/oferta/praxis-lava-loucas-portatil-3l-8-programas-de-lavagem-127v-preto-3367850/', imageUrl: 'https://i.promobit.com.br/168/952049482517987208257639084294.jpg', active: true, featured: false },
+  { title: 'Tenis Fila Skywind Masculino Adventure Treino', store: 'Mercado Livre', oldPriceCents: 68548, priceCents: 19799, coupon: '', url: 'https://www.promobit.com.br/oferta/tenis-fila-racer-carbon-3-masculino-3367841/', imageUrl: 'https://i.promobit.com.br/168/299807440117987206374728568745.png', active: true, featured: false },
+  { title: 'Saia Lápis Feminina em Alfaiataria com Cinto e Fenda Frontal', store: 'Renner', oldPriceCents: 13990, priceCents: 6990, coupon: '', url: 'https://www.promobit.com.br/oferta/saia-lapis-feminina-em-cetim-com-cinto-e-fenda-marrom-renner-3367834/', imageUrl: 'https://i.promobit.com.br/168/778689015517987204526328664613.png', active: true, featured: false },
+  { title: 'Divirta-se Barbie Piscina Inflável com Acessórios Mattel', store: 'Amazon', oldPriceCents: 16999, priceCents: 10200, coupon: '', url: 'https://www.promobit.com.br/oferta/boneca-barbie-piscina-com-acessorios-mattel-3367784/', imageUrl: 'https://i.promobit.com.br/168/600838212417987195607561125569.jpg', active: true, featured: false },
+  { title: 'Dove Sabonete em Barra 8 Unidades 90g', store: 'Amazon', oldPriceCents: 4472, priceCents: 2659, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-6-sabonetes-dove-90g-original-3367765/', imageUrl: 'https://i.promobit.com.br/168/150682386117987189231274711974.jpg', active: true, featured: false },
+  { title: 'Ibasa Shampoo Antifúngico Cetoconazol Para Cães E Gatos 200ml', store: 'Amazon', oldPriceCents: 8182, priceCents: 5970, coupon: '', url: 'https://www.promobit.com.br/oferta/ibasa-shampoo-pelo-escuro-caes-e-gatos-1l-3367671/', imageUrl: 'https://i.promobit.com.br/168/846262296017987154764450822595.jpg', active: true, featured: false },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -398,13 +409,13 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30]);
-  console.log('Seed aplicado: 3 planos + links de produção + 228 ofertas (todas com foto).');
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31]);
+  console.log('Seed aplicado: 3 planos + links de produção + 236 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
   // primeiras estavam com imageUrl vazio, e as 18 novas de tudo ainda não
@@ -427,7 +438,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
