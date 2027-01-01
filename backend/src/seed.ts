@@ -400,6 +400,21 @@ const NEW_DAILY_DEC31 = [
   { title: 'Ibasa Shampoo Antifúngico Cetoconazol Para Cães E Gatos 200ml', store: 'Amazon', oldPriceCents: 8182, priceCents: 5970, coupon: '', url: 'https://www.promobit.com.br/oferta/ibasa-shampoo-pelo-escuro-caes-e-gatos-1l-3367671/', imageUrl: 'https://i.promobit.com.br/168/846262296017987154764450822595.jpg', active: true, featured: false },
 ];
 
+// Ofertas diárias 01/01/2027 — 8 novas de tudo, COM foto, verificadas nas
+// páginas de oferta do Promobit indicadas em cada url na manhã de
+// 01/01/2027 (postadas minutos/horas antes; caixa de transporte pet da
+// noite de 31/12). Total esperado: 236 + 8 = 244.
+const NEW_DAILY_JAN01 = [
+  { title: 'Fones de Ouvido Sem Fio Havit TW969 Lite TWS Bluetooth 5.4 com Microfone', store: 'Shopee', oldPriceCents: 19800, priceCents: 9900, coupon: '', url: 'https://www.promobit.com.br/oferta/fones-de-ouvido-sem-fio-havit-tw969-lite-tws-bluetooth-54-com-microfone-3369464/', imageUrl: 'https://i.promobit.com.br/168/315200367017988076379924032345.jpg', active: true, featured: true },
+  { title: 'Sérum Hidratante Facial Drops 30ml Creamy Skincare', store: 'Shopee', oldPriceCents: 6622, priceCents: 3599, coupon: '', url: 'https://www.promobit.com.br/oferta/serum-hidratante-facial-drops-30ml-creamy-skincare-3369423/', imageUrl: 'https://i.promobit.com.br/168/726313600717988058361726284112.jpg', active: true, featured: false },
+  { title: 'Fogão Cooktop 4 Bocas Bivolt Itatiaia Essencial Preto', store: 'Shopee', oldPriceCents: 54818, priceCents: 30698, coupon: '', url: 'https://www.promobit.com.br/oferta/fogao-cooktop-4-bocas-bivolt-itatiaia-essencial-preto-3369449/', imageUrl: 'https://i.promobit.com.br/168/383449630917988071552448137156.jpg', active: true, featured: false },
+  { title: 'Cafeteira Elétrica Cadence Single Up', store: 'Shopee', oldPriceCents: 13033, priceCents: 9491, coupon: '', url: 'https://www.promobit.com.br/oferta/cafeteira-eletrica-cadence-single-up-3369448/', imageUrl: 'https://i.promobit.com.br/168/531736976917988071544714542682.jpg', active: true, featured: false },
+  { title: 'Kit 6 Camisetas Dry Top de Vendas Academia Alpha', store: 'Shopee', oldPriceCents: 30252, priceCents: 13311, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-6-camisetas-dry-top-de-vendas-academia-alpha-3369450/', imageUrl: 'https://i.promobit.com.br/168/628081384817988072797916391509.jpg', active: true, featured: false },
+  { title: 'Mochila Phase Puma', store: 'Mercado Livre', oldPriceCents: 22999, priceCents: 9900, coupon: '', url: 'https://www.promobit.com.br/oferta/mochila-phase-puma-3369403/', imageUrl: 'https://i.promobit.com.br/168/680769394717988054266854610106.png', active: true, featured: false },
+  { title: 'Jogo Nintendo Switch The Lego Movie 2 Videogame para Xbox', store: 'Magazine Luiza', oldPriceCents: 9990, priceCents: 5718, coupon: '', url: 'https://www.promobit.com.br/oferta/jogo-nintendo-switch-the-lego-movie-2-videogame-3369412/', imageUrl: 'https://i.promobit.com.br/168/796844463617988055969450315351.png', active: true, featured: false },
+  { title: 'Feandrea Caixa de Transporte para Cães Médios, com Rede Respirável, Tecido Oxford', store: 'Amazon', oldPriceCents: 38898, priceCents: 21764, coupon: '', url: 'https://www.promobit.com.br/oferta/feandrea-cama-para-cachorro-media-3369129/', imageUrl: 'https://i.promobit.com.br/168/284268638317987729732279742158.png', active: true, featured: false },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -409,12 +424,12 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31, ...NEW_DAILY_JAN01].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31]);
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31, ...NEW_DAILY_JAN01]);
   console.log('Seed aplicado: 3 planos + links de produção + 236 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
@@ -438,7 +453,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31, ...NEW_DAILY_JAN01]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
