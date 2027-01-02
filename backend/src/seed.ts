@@ -415,6 +415,18 @@ const NEW_DAILY_JAN01 = [
   { title: 'Feandrea Caixa de Transporte para Cães Médios, com Rede Respirável, Tecido Oxford', store: 'Amazon', oldPriceCents: 38898, priceCents: 21764, coupon: '', url: 'https://www.promobit.com.br/oferta/feandrea-cama-para-cachorro-media-3369129/', imageUrl: 'https://i.promobit.com.br/168/284268638317987729732279742158.png', active: true, featured: false },
 ];
 
+// Ofertas diárias 02/01/2027 (verificadas nas páginas individuais do Promobit, com foto)
+const NEW_DAILY_JAN02 = [
+  { title: 'Tênis Olympikus Corre 4 50 Anos', store: 'Netshoes', oldPriceCents: 59999, priceCents: 32399, coupon: 'PROMOBIT', url: 'https://www.promobit.com.br/oferta/tenis-olympikus-corre-4-50-anos-3370870/', imageUrl: 'https://i.promobit.com.br/168/442597687317988868467948077091.png', active: true, featured: false },
+  { title: 'Liquidificador Mondial Easy Power 550W 110V', store: 'Amazon', oldPriceCents: 12990, priceCents: 7499, coupon: '', url: 'https://www.promobit.com.br/oferta/liquidificador-mondial-easy-power-550w-110v-3371064/', imageUrl: 'https://i.promobit.com.br/168/640213388317988939165436982424.jpg', active: true, featured: false },
+  { title: 'Dove Leave-in Bond Repair Peptídeo 50ml', store: 'Amazon', oldPriceCents: 1702, priceCents: 1411, coupon: '', url: 'https://www.promobit.com.br/oferta/dove-leave-in-bond-repair-peptideo-50ml-3371045/', imageUrl: 'https://i.promobit.com.br/168/481864212217988931982656503921.jpg', active: true, featured: false },
+  { title: 'Calça Jeans Name It Jogger Azul', store: 'Dafiti', oldPriceCents: 24990, priceCents: 10999, coupon: '', url: 'https://www.promobit.com.br/oferta/calca-jeans-name-it-jogger-azul-3371056/', imageUrl: 'https://i.promobit.com.br/168/329529592417988935539248985394.png', active: true, featured: false },
+  { title: 'Kit Escolar Lápis De Cor Sextavado + 2 Lapis Max + Apontador + Borracha Faber-Castell 12 Cores', store: 'Amazon', oldPriceCents: 2783, priceCents: 1900, coupon: '', url: 'https://www.promobit.com.br/oferta/kit-escolar-lapis-de-cor-sextavado-2-lapis-max-apontador-borracha-faber-castell-12-cores-3371052/', imageUrl: 'https://i.promobit.com.br/168/411637340717988934408935512437.jpg', active: true, featured: false },
+  { title: 'Berço Portátil Encaixa Na Cama Co-bed Link Voyage - Cinza', store: 'Amazon', oldPriceCents: 59900, priceCents: 39900, coupon: '', url: 'https://www.promobit.com.br/oferta/berco-portatil-encaixa-na-cama-co-bed-link-voyage-cinza-3371047/', imageUrl: 'https://i.promobit.com.br/168/228064916517988932615622480077.jpg', active: true, featured: false },
+  { title: 'Relógio Technos Masculino Quartzo Grafite 42mm Aço Resistente À Água', store: 'Mercado Livre', oldPriceCents: 49900, priceCents: 36000, coupon: '', url: 'https://www.promobit.com.br/oferta/relogio-technos-masculino-quartzo-grafite-42mm-aco-resistente-a-agua-3371012/', imageUrl: 'https://i.promobit.com.br/168/163401049517988918215752974344.png', active: true, featured: false },
+  { title: 'Smart TV Semp 50" Full HD Roku TV', store: 'Shopee', oldPriceCents: 281870, priceCents: 178931, coupon: '', url: 'https://www.promobit.com.br/oferta/smart-tv-semp-50-full-hd-roku-tv-3370991/', imageUrl: 'https://i.promobit.com.br/168/568168022517988913314771854674.jpg', active: true, featured: false },
+];
+
 // Títulos removidos nesta rodada (promoção encerrada/link quebrado com
 // evidência clara). Vazio em 11/12/2026: nenhuma das 36 anteriores tinha
 // evidência clara de encerramento, então nada é desativado. Se um dia
@@ -424,12 +436,12 @@ const REMOVED_TITLES: string[] = [];
 
 // Foto por título exato — usada no backfill abaixo e na inserção inicial.
 const PHOTO_BY_TITLE: Record<string, string> = Object.fromEntries(
-  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31, ...NEW_DAILY_JAN01].map((d) => [d.title, d.imageUrl]),
+  [...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31, ...NEW_DAILY_JAN01, ...NEW_DAILY_JAN02].map((d) => [d.title, d.imageUrl]),
 );
 
 const existingDeals = await db.select().from(deals).limit(1);
 if (existingDeals.length === 0) {
-  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31, ...NEW_DAILY_JAN01]);
+  await db.insert(deals).values([...FIRST_TEN, ...WITH_PHOTO, ...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31, ...NEW_DAILY_JAN01, ...NEW_DAILY_JAN02]);
   console.log('Seed aplicado: 3 planos + links de produção + 236 ofertas (todas com foto).');
 } else {
   // BACKFILL + SYNC: o banco do Render já tinha as 18 ofertas, mas as 10
@@ -453,7 +465,7 @@ if (existingDeals.length === 0) {
     (await db.select({ title: deals.title }).from(deals)).map((r) => r.title),
   );
   let inserted = 0;
-  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31, ...NEW_DAILY_JAN01]) {
+  for (const d of [...NEW_VARIETY, ...NEW_40, ...NEW_DAILY_DEC12, ...NEW_DAILY_DEC13, ...NEW_DAILY_DEC14, ...NEW_DAILY_DEC15, ...NEW_DAILY_DEC16, ...NEW_DAILY_DEC17, ...NEW_DAILY_DEC18, ...NEW_DAILY_DEC19, ...NEW_DAILY_DEC20, ...NEW_DAILY_DEC21, ...NEW_DAILY_DEC22, ...NEW_DAILY_DEC23, ...NEW_DAILY_DEC24, ...NEW_DAILY_DEC25, ...NEW_DAILY_DEC26, ...NEW_DAILY_DEC27, ...NEW_DAILY_DEC28, ...NEW_DAILY_DEC29, ...NEW_DAILY_DEC30, ...NEW_DAILY_DEC31, ...NEW_DAILY_JAN01, ...NEW_DAILY_JAN02]) {
     if (existingTitles.has(d.title)) continue;
     await db.insert(deals).values([d]);
     existingTitles.add(d.title);
